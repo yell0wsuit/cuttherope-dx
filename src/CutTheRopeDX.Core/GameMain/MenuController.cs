@@ -343,22 +343,6 @@ namespace CutTheRopeDX.GameMain
                     frontLayer = secondaryBackground;
                 }
 
-                // Add event-specific decorations to logo -- layer bottom
-                switch (true)
-                {
-                    case var _ when SpecialEvents.IsXmas && MenuTheme.Current == MenuStyle.Classic:
-                        // Hat background layer (behind the logo) - add to baseElement before logo
-                        Image hatBackground = Image.FromResource(Resources.Img.MenuLogoXmasHat, 0);
-                        hatBackground.anchor = 9;  // Top-left of the hat sprite
-                        hatBackground.parentAnchor = 9;  // Relative to top-left of base (no positioning limits)
-                        hatBackground.x = 965f;  // Adjust horizontal position (positive = right)
-                        hatBackground.y = 71f;  // Adjust vertical position (positive = down)
-                        _ = baseElement.AddChild(hatBackground);
-                        break;
-                    default:
-                        break;
-                }
-
                 // Main logo
                 // The logo is design-space content: it belongs to the fitted group where the scene
                 // has one, and to the backdrop where it does not.
@@ -370,6 +354,25 @@ namespace CutTheRopeDX.GameMain
 
                 _ = logo.AddChild(CreateLogoCandyButton(this));
 
+                float hatOffsetX = -15f; // Adjust position of both christmas hat layers
+                float hatOffsetY = -15f;
+
+                // Add event-specific decorations to logo -- layer bottom
+                switch (true)
+                {
+                    case var _ when SpecialEvents.IsXmas && MenuTheme.Current == MenuStyle.Classic:
+                        // Hat background layer (behind the logo) - add to logoParent under logo
+                        Image hatBackground = Image.FromResource(Resources.Img.MenuLogoXmasHat, 0);
+                        hatBackground.anchor = 9; // Top-left of the hat sprite
+                        hatBackground.parentAnchor = 10; // Relative to top-center of base
+                        hatBackground.x = logo.x - (logo.width / 2f) + 95f; // Adjust horizontal position relative to the logo's (positive = right)
+                        hatBackground.y = logo.y; // Adjust vertical position relative to the logo's (positive = down)
+                        _ = logoParent.AddChild(hatBackground);
+                        break;
+                    default:
+                        break;
+                }
+
                 // Add event-specific decorations to logo -- layer top
                 switch (true)
                 {
@@ -378,8 +381,8 @@ namespace CutTheRopeDX.GameMain
                         Image hatForeground = Image.FromResource(Resources.Img.MenuLogoXmasHat, 1);
                         hatForeground.anchor = 9;  // Top-left of the hat sprite
                         hatForeground.parentAnchor = 9;  // Relative to top-left of logo
-                        hatForeground.x = 30f;  // Adjust horizontal position (positive = right)
-                        hatForeground.y = -80f;  // Adjust vertical position (positive = down)
+                        hatForeground.x = 15f;  // Adjust horizontal position (positive = right)
+                        hatForeground.y = -98f;  // Adjust vertical position (positive = down)
                         _ = logo.AddChild(hatForeground);
                         break;
                     case var _ when SpecialEvents.IsHalloween && MenuTheme.Current == MenuStyle.Classic:
