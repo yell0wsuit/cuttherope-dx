@@ -354,8 +354,6 @@ namespace CutTheRopeDX.GameMain
 
                 _ = logo.AddChild(CreateLogoCandyButton(this));
 
-                float hatOffsetX = -15f; // Adjust position of both christmas hat layers
-                float hatOffsetY = -15f;
 
                 // Add event-specific decorations to logo -- layer bottom
                 switch (true)
