@@ -307,18 +307,27 @@ namespace CutTheRopeDX.GameMain
             float showLength = Folds?.RootTimeline(ShowTimeline)?.Duration ?? 0f;
             if (useExpandedStarHud)
             {
-                if (countState == 3 && result.StarsCollected == levelStars && starsFilled < stars.Count)
+                showLength += 0.6f;
+                if (countState >= 3 && result.StarsCollected == levelStars)
                 {
-                    FillStar(0);
-                    Vector at = AtRest(new Vector(StarSlots[1].x, StarSlots[1].y));
-                    TimeTravelStarParticles burst = new TimeTravelStarParticles().Init();
-                    burst.x = at.X;
-                    burst.y = at.Y;
-                    _ = popContent.AddChild(burst);
-                    burst.StartSystem(15);
-                    burst.StopSystem();
-                    burst.Update(0f);
-                    starsFilled++;
+                    while (starsFilled < stars.Count
+                    && shownFor >= showLength)
+                    {
+                        FillStar(0);
+                        starsFilled++;
+                    }
+                    while (starBursts < starsFilled && shownFor >= showLength + 0.3f)
+                    {
+                        Vector at = AtRest(new Vector(StarSlots[1].x, StarSlots[1].y));
+                        TimeTravelStarParticles burst = new TimeTravelStarParticles().Init();
+                        burst.x = at.X;
+                        burst.y = at.Y;
+                        _ = popContent.AddChild(burst);
+                        burst.StartSystem(15);
+                        burst.StopSystem();
+                        burst.Update(0f);
+                        starBursts++;
+                    }
                 }
             }
             else
