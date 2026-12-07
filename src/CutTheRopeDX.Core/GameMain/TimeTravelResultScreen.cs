@@ -573,7 +573,7 @@ namespace CutTheRopeDX.GameMain
                     {
                         SetCountLine(Application.GetString("STAR_BONUS"), result.StarBonus.ToString(CultureInfo.InvariantCulture));
                         Score.SetString("0");
-                        countState = 4;
+                        countState = 5;
                     }
                     countDelay = CountFade;
                     break;
