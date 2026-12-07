@@ -26,7 +26,7 @@ namespace CutTheRopeDX.Tests
             // screen.
             _ = HeadlessGame.Boot();
 
-            const string url = "https://github.com/yell0wsuit/cuttherope-dx";
+            const string url = "https://github.com/ctrh-org/cuttherope-dx";
             const float column = 100f;
 
             Text unbroken = new Text().InitWithFont(Application.GetFont(Resources.Fnt.SmallFont));
@@ -46,7 +46,7 @@ namespace CutTheRopeDX.Tests
         [InlineData(140f)]
         [InlineData(180f)]
         [InlineData(220f)]
-        [InlineData(257f)]
+        [InlineData(245f)]
         public void NoLineOfABrokenWordIsWiderThanTheColumn(float column)
         {
             // The break used to land after the character that overflowed rather than before it,
@@ -58,7 +58,7 @@ namespace CutTheRopeDX.Tests
 
             Text broken = new Text().InitWithFont(Application.GetFont(Resources.Fnt.SmallFont));
             broken.wrapLongWords = true;
-            broken.SetStringandWidth("https://github.com/yell0wsuit/cuttherope-dx/", column);
+            broken.SetStringandWidth("https://github.com/ctrh-org/cuttherope-dx/", column);
 
             Assert.True(broken.Lines.Count > 1, $"the link fitted a {column} column unbroken");
             foreach (FormattedString line in broken.Lines)
@@ -76,7 +76,7 @@ namespace CutTheRopeDX.Tests
             // drop it.
             _ = HeadlessGame.Boot();
 
-            const string url = "https://github.com/yell0wsuit/cuttherope-dx/";
+            const string url = "https://github.com/ctrh-org/cuttherope-dx/";
             Text broken = new Text().InitWithFont(Application.GetFont(Resources.Fnt.SmallFont));
             broken.wrapLongWords = true;
             broken.SetStringandWidth(url, 100f);

@@ -10,7 +10,7 @@ _Cut the Rope DX (Decompiled Extra)_ is a fan-made enhancement of the PC version
 
 The game's source code is decompiled from the PC version, which serves as the foundation for development and feature expansion.
 
-This project is a part of the [_Cut the Rope Home_](https://ctrhome.github.io/fan-projects/) fan project, and is currently led by [yell0wsuit](https://github.com/yell0wsuit), with help from [contributors](https://github.com/yell0wsuit/cuttherope-dx/graphs/contributors).
+This project is a part of the [_Cut the Rope Home_](https://ctrhome.github.io/fan-projects/) fan project, and is currently led by [yell0wsuit](https://github.com/yell0wsuit), with help from [contributors](https://github.com/ctrh-org/cuttherope-dx/graphs/contributors).
 
 The logo is designed by Bingies24 and darealmrcatz.
 
@@ -19,12 +19,12 @@ The logo is designed by Bingies24 and darealmrcatz.
 
 ### Related projects
 
-- [Cut the Rope DX: Level Editor](https://github.com/yell0wsuit/ctrdx-editor/): a standalone app for creating and editing levels for Cut the Rope DX.
-- [Cut the Rope: H5DX](https://github.com/yell0wsuit/cuttherope-h5dx): a web edition of Cut The Rope, originated from the FirefoxOS version. Deprecated, superseded by this project's browser edition.
+- [Cut the Rope DX: Level Editor](https://github.com/ctrh-org/ctrdx-editor/): a standalone app for creating and editing levels for Cut the Rope DX.
+- [Cut the Rope: H5DX](https://github.com/ctrh-org/cuttherope-h5dx): a web edition of Cut The Rope, originated from the FirefoxOS version. Deprecated, superseded by this project's browser edition.
 
 ## Download
 
-Download the latest release from the [Releases page](https://github.com/yell0wsuit/cuttherope-dx/releases).
+Download the latest release from the [Releases page](https://github.com/ctrh-org/cuttherope-dx/releases).
 
 ## Features
 
@@ -43,7 +43,7 @@ Download the latest release from the [Releases page](https://github.com/yell0wsu
 
 ### Short-term goals
 
-Please see [issue #68](https://github.com/yell0wsuit/cuttherope-dx/issues/68) for the current short-term goals.
+Please see [issue #68](https://github.com/ctrh-org/cuttherope-dx/issues/68) for the current short-term goals.
 
 ### Long-term goals
 
@@ -54,7 +54,7 @@ Please see [issue #68](https://github.com/yell0wsuit/cuttherope-dx/issues/68) fo
 
 The development of _Cut the Rope DX_ is an ongoing process, and contributions are welcome! If you'd like to help out, please consider the following:
 
-- **Reporting issues**: If you encounter any bugs or issues, please report them on the [GitHub Issues page](https://github.com/yell0wsuit/cuttherope-dx/issues).
+- **Reporting issues**: If you encounter any bugs or issues, please report them on the [GitHub Issues page](https://github.com/ctrh-org/cuttherope-dx/issues).
 - **Feature requests**: If you have ideas for new features or improvements, feel free to submit a feature request through Issues.
 - **Contributing code**: If you're a developer and want to contribute code, please fork the repository and submit a pull request. Make sure to read the contribution guidelines in `CONTRIBUTING.md`.
 
@@ -71,7 +71,7 @@ Do these steps to test the game while you develop it.
 2. Clone the repository to your computer:
 
     ```bash
-    git clone https://github.com/yell0wsuit/cuttherope-dx.git
+    git clone https://github.com/ctrh-org/cuttherope-dx.git
     cd cuttherope-dx
     ```
 
