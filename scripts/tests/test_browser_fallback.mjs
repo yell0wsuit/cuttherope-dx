@@ -434,3 +434,123 @@ test("update watch checks at once and offers a worker already installing", async
     onStateChange();
     assert.equal(shown, 1);
 });
+
+// Mirrors the encoder in the page left at the former address.
+const encodeSaves = (saves) => {
+    let binary = "";
+    for (const byte of new TextEncoder().encode(JSON.stringify(saves))) {
+        binary += String.fromCharCode(byte);
+    }
+    return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+};
+const oldSaves = {
+    "ctrdx:ctr_preferences.json": '{"music":true,"name":"Om Nom é"}',
+    "ctrdx:ctrsave_slot00.json": '{"stars":[3,3,2]}',
+    "ctrdx:hatseed.txt": "1234567\n",
+};
+const runSaveImport = ({
+    hash = "#ctrdx-saves=" + encodeSaves(oldSaves),
+    referrer = "https://yell0wsuit.github.io/",
+    stored = {},
+    failOnSet = null,
+} = {}) => {
+    const items = new Map(Object.entries(stored));
+    const replaced = [];
+    const warnings = [];
+    const localStorage = {
+        get length() {
+            return items.size;
+        },
+        key: (i) => [...items.keys()][i] ?? null,
+        setItem(key, value) {
+            if (key === failOnSet) {
+                throw new Error("QuotaExceededError");
+            }
+            items.set(key, value);
+        },
+        removeItem: (key) => items.delete(key),
+    };
+    const context = vm.createContext({
+        location: { hash, pathname: "/cuttherope-dx/", search: "?level=1-1" },
+        history: {
+            state: null,
+            replaceState: (_s, _t, url) => replaced.push(url),
+        },
+        document: { referrer },
+        localStorage,
+        console: {
+            info() {},
+            warn: (...args) => warnings.push(args.join(" ")),
+        },
+        atob,
+        URL,
+        TextDecoder,
+        Uint8Array,
+        JSON,
+    });
+    vm.runInContext(source("wwwroot/save-import.js"), context);
+    return { items: Object.fromEntries(items), replaced, warnings };
+};
+test("save import takes the former address's saves into an empty origin", () => {
+    const { items, replaced } = runSaveImport();
+    assert.deepEqual(items, oldSaves);
+    assert.deepEqual(replaced, ["/cuttherope-dx/?level=1-1"]);
+});
+test("save import never overwrites saves this origin already has", () => {
+    const stored = { "ctrdx:hatseed.txt": "42\n", "ctrdx-playtest:x": "y" };
+    const { items, replaced } = runSaveImport({ stored });
+    assert.deepEqual(items, stored);
+    assert.equal(replaced.length, 1);
+});
+test("save import ignores keys outside the game's saves when judging an origin empty", () => {
+    const { items } = runSaveImport({ stored: { "ctrdx-playtest:x": "y" } });
+    assert.equal(
+        items["ctrdx:ctrsave_slot00.json"],
+        oldSaves["ctrdx:ctrsave_slot00.json"],
+    );
+});
+for (const referrer of [
+    "",
+    "https://example.test/",
+    "https://ctrh-org.github.io/",
+]) {
+    test(`save import refuses saves referred by ${JSON.stringify(referrer)}`, () => {
+        const { items, replaced, warnings } = runSaveImport({ referrer });
+        assert.deepEqual(items, {});
+        assert.equal(replaced.length, 1);
+        assert.equal(warnings.length, 1);
+    });
+}
+for (const [name, extra] of [
+    ["an unknown key", { "ctrdx-log:x": "1" }],
+    ["a save that is not JSON", { "ctrdx:ctrsave_slot01.json": "{" }],
+    ["a seed that is not a number", { "ctrdx:hatseed.txt": "<script>" }],
+    ["a value that is not a string", { "ctrdx:ctrsave_slot01.json": 3 }],
+]) {
+    test(`save import writes nothing when the set holds ${name}`, () => {
+        const hash = "#ctrdx-saves=" + encodeSaves({ ...oldSaves, ...extra });
+        const { items, replaced } = runSaveImport({ hash });
+        assert.deepEqual(items, {});
+        assert.equal(replaced.length, 1);
+    });
+}
+test("save import writes nothing for a fragment that does not decode", () => {
+    const { items, warnings } = runSaveImport({ hash: "#ctrdx-saves=%%%" });
+    assert.deepEqual(items, {});
+    assert.equal(warnings.length, 1);
+});
+test("save import undoes a write that fails partway", () => {
+    const { items, warnings } = runSaveImport({
+        failOnSet: "ctrdx:ctrsave_slot00.json",
+    });
+    assert.deepEqual(items, {});
+    assert.equal(warnings.length, 1);
+});
+test("save import leaves other fragments and storage alone", () => {
+    const { items, replaced } = runSaveImport({ hash: "#about" });
+    assert.deepEqual(items, {});
+    assert.deepEqual(replaced, []);
+});
