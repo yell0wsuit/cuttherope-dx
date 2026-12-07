@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest version of *Cut the Rope DX* is supported. All users should update to the [latest release](https://github.com/yell0wsuit/cuttherope-dx/releases/latest) to receive security patches and bug fixes. Older versions will not receive fixes.
+Only the latest version of *Cut the Rope DX* is supported. All users should update to the [latest release](https://github.com/ctrh-org/cuttherope-dx/releases/latest) to receive security patches and bug fixes. Older versions will not receive fixes.
 
 ## Scope
 
@@ -15,7 +15,7 @@ This policy covers the *Cut the Rope DX* repository only. Vulnerabilities in ups
 
 Please report vulnerabilities privately using GitHub's security disclosure feature:
 
-🔒 [Report via GitHub Security Advisories](https://github.com/yell0wsuit/cuttherope-dx/security/advisories)
+🔒 [Report via GitHub Security Advisories](https://github.com/ctrh-org/cuttherope-dx/security/advisories)
 
 We will respond within 48 hours.
 

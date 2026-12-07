@@ -9,9 +9,9 @@ This guideline applies to code and documentation contributions only. Asset contr
 
 ## 📬 Submitting issues, feature requests, and translations
 
-To report bugs or request features, please [open an issue](https://github.com/yell0wsuit/cuttherope-dx/issues/new/choose) and choose the appropriate category.
+To report bugs or request features, please [open an issue](https://github.com/ctrh-org/cuttherope-dx/issues/new/choose) and choose the appropriate category.
 
-For translation contribution guide, please refer to [the translation guide](https://github.com/yell0wsuit/cuttherope-dx/wiki/Translation-guide-for-Cut-the-Rope:-DX).
+For translation contribution guide, please refer to [the translation guide](https://github.com/ctrh-org/cuttherope-dx/wiki/Translation-guide-for-Cut-the-Rope:-DX).
 
 ## 🔀 Submitting pull requests
 

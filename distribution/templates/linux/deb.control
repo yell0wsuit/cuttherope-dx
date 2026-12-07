@@ -6,4 +6,4 @@ Architecture: {{ARCHITECTURE}}
 Maintainer: {{MAINTAINER}}
 Depends: {{DEPENDS}}
 Description: {{DESCRIPTION}}
- Project website: https://github.com/yell0wsuit/cuttherope-dx
+ Project website: https://github.com/ctrh-org/cuttherope-dx
