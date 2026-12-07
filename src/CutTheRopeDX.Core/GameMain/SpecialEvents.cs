@@ -9,10 +9,11 @@ namespace CutTheRopeDX.GameMain
     internal static class SpecialEvents
     {
         /// <summary>
-        /// Date the events are judged by on this thread, or <see langword="null"/> for today.
-        /// Tests pin it so a seasonal dressing does not depend on the day they run.
+        /// Date the events are judged by, or <see langword="null"/> for today. Every test assembly
+        /// pins it process-wide on load, so no test depends on the day it runs; a test that wants
+        /// a season pins that date explicitly. Process-wide rather than per-thread so the pin also
+        /// reaches code that runs off the test's own thread.
         /// </summary>
-        [ThreadStatic]
         internal static DateTime? PinnedDate;
 
         /// <summary>Gets the date the events are judged by.</summary>

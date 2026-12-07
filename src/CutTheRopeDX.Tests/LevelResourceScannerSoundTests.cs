@@ -1,3 +1,4 @@
+using System;
 using System.Xml.Linq;
 
 using CutTheRopeDX.GameMain;
@@ -23,6 +24,17 @@ namespace CutTheRopeDX.Tests
             return Scan($"<map><gameDesign>{objectXml}</gameDesign></map>");
         }
 
+        /// <summary>Scans a single object with the seasonal events judged on <paramref name="date"/>.</summary>
+        /// <param name="date">Date to judge the events on.</param>
+        /// <param name="objectXml">The object element to scan.</param>
+        /// <returns>The resources the scanner reports.</returns>
+        private static string[] ScanWithObjectOn(DateTime date, string objectXml)
+        {
+            string[] resources = [];
+            SeasonalDate.With(date, () => resources = ScanWithObject(objectXml));
+            return resources;
+        }
+
         [Fact]
         public void EveryLevelRequiresTheFingerTraceTextures()
         {
@@ -37,7 +49,7 @@ namespace CutTheRopeDX.Tests
         {
             // The band is drawn from its own atlas, and a level that draws it without listing it
             // reads the texture off disk on the game thread the first time a hat appears.
-            string[] resources = ScanWithObject("<sock x=\"20\" y=\"40\" group=\"2\" />");
+            string[] resources = ScanWithObjectOn(SeasonalDate.NoEvent, "<sock x=\"20\" y=\"40\" group=\"2\" />");
 
             Assert.Contains(Resources.Img.ObjHat, resources);
             Assert.Contains(Resources.Img.ObjHatMaskable, resources);
@@ -46,18 +58,41 @@ namespace CutTheRopeDX.Tests
         [Fact]
         public void AHatRequiresItsTeleportSound()
         {
-            string[] resources = ScanWithObject("<sock x=\"20\" y=\"40\" group=\"0\" />");
+            string[] resources = ScanWithObjectOn(SeasonalDate.NoEvent, "<sock x=\"20\" y=\"40\" group=\"0\" />");
 
             Assert.Contains(Resources.Snd.Teleport, resources);
+            Assert.DoesNotContain(Resources.Snd.TeleportXmas, resources);
         }
 
         [Fact]
         public void AHatWithinTheAuthoredGroupsNeedsNoBandAtlas()
         {
-            string[] resources = ScanWithObject("<sock x=\"20\" y=\"40\" group=\"1\" />");
+            string[] resources = ScanWithObjectOn(SeasonalDate.NoEvent, "<sock x=\"20\" y=\"40\" group=\"1\" />");
 
             Assert.Contains(Resources.Img.ObjHat, resources);
             Assert.DoesNotContain(Resources.Img.ObjHatMaskable, resources);
+        }
+
+        [Fact]
+        public void AChristmasSockRequiresTheSockArtAndItsSound()
+        {
+            string[] resources = ScanWithObjectOn(SeasonalDate.Christmas, "<sock x=\"20\" y=\"40\" group=\"1\" />");
+
+            Assert.Contains(Resources.Img.ObjSock, resources);
+            Assert.DoesNotContain(Resources.Img.ObjHat, resources);
+            Assert.Contains(Resources.Snd.TeleportXmas, resources);
+            Assert.DoesNotContain(Resources.Snd.Teleport, resources);
+        }
+
+        [Fact]
+        public void AChristmasHatPastTheAuthoredGroupsKeepsTheHatAndBandAtlas()
+        {
+            // The seasonal art stops at the authored socks, so a later group falls back to the hat.
+            string[] resources = ScanWithObjectOn(SeasonalDate.Christmas, "<sock x=\"20\" y=\"40\" group=\"2\" />");
+
+            Assert.Contains(Resources.Img.ObjHat, resources);
+            Assert.Contains(Resources.Img.ObjHatMaskable, resources);
+            Assert.Contains(Resources.Snd.TeleportXmas, resources);
         }
 
         [Fact]

@@ -12,12 +12,14 @@
   </ItemGroup>
 
   <!--
-    The recording provider is shared with CutTheRopeDX.Tests, which this project does not
-    reference. Link it rather than keeping a second copy in step with the first.
+    The recording provider and the seasonal date pin are shared with CutTheRopeDX.Tests, which
+    this project does not reference. Link them rather than keeping second copies in step.
   -->
   <ItemGroup>
     <Compile Include="../CutTheRopeDX.Tests/RecordingLoggerProvider.cs"
              Link="RecordingLoggerProvider.cs" />
+    <Compile Include="../CutTheRopeDX.Tests/SeasonalDate.cs"
+             Link="SeasonalDate.cs" />
   </ItemGroup>
 
   <!--
