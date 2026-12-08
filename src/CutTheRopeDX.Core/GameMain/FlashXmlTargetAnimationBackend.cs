@@ -122,12 +122,14 @@ namespace CutTheRopeDX.GameMain
         /// <summary>
         /// Creates and configures a Flash XML stage root.
         /// </summary>
-        /// <param name="definition">Animation definition that provides stage dimensions.</param>
+        /// <param name="definition">Animation definition that provides stage dimensions and the root texture.</param>
         /// <returns>The configured stage root.</returns>
         private static FlashXmlStageRoot CreateStageRoot(FlashXmlAnimationDefinition definition)
         {
             FlashXmlStageRoot stageRoot = new();
-            _ = stageRoot.InitWithTexture(Application.GetTexture(Resources.Img.CharAnimationsSmooth));
+            // The root draws nothing (transparent quad 0); it uses the XML root's own atlas so a skin whose
+            // parts all live in another atlas never loads the smooth one.
+            _ = stageRoot.InitWithTexture(Application.GetTexture(definition.TextureResourceName));
             stageRoot.SetDrawQuad(0);
             stageRoot.color = RGBAColor.transparentRGBA;
             stageRoot.passColorToChilds = false;

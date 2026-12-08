@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -470,9 +469,10 @@ namespace CutTheRopeDX.GameMain
             else
             {
                 skin = OmNomSkinRegistry.GetXmlSkinDefinition(skinIndex);
-                _ = string.Equals(skin.Id, "OM_NOM_PREHISTORIC", StringComparison.Ordinal)
-                    ? resources.Add(Resources.Img.CharAnimationsPrehistoric)
-                    : resources.Add(Resources.Img.CharAnimationsSmooth);
+                foreach (string atlas in skin.Atlases)
+                {
+                    _ = resources.Add(atlas);
+                }
             }
 
             _ = resources.Add(Resources.Img.FxBubbles);
