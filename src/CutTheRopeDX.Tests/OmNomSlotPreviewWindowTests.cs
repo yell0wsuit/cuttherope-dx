@@ -12,6 +12,8 @@ namespace CutTheRopeDX.Tests
     /// </summary>
     public sealed class OmNomSlotPreviewWindowTests
     {
+        private static readonly int[] ReleasedRows = [0, 1, 2, 3, 4];
+
         [Fact]
         public void TopOfGrid()
         {
@@ -48,7 +50,7 @@ namespace CutTheRopeDX.Tests
         {
             (int First, int Last) wanted = OmNomSlotPreviewPolicy.WantedRows(3500, 900, 400, 11);
 
-            Assert.All(new[] { 0, 1, 2, 3, 4 }, r => Assert.True(OmNomSlotPreviewPolicy.ShouldRelease(r, wanted)));
+            Assert.All(ReleasedRows, r => Assert.True(OmNomSlotPreviewPolicy.ShouldRelease(r, wanted)));
             Assert.False(OmNomSlotPreviewPolicy.ShouldRelease(5, wanted));
             Assert.False(OmNomSlotPreviewPolicy.ShouldRelease(10, wanted));
         }
