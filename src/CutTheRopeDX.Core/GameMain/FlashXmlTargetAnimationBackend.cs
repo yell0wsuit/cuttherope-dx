@@ -100,7 +100,7 @@ namespace CutTheRopeDX.GameMain
             TargetObject = CreateStageRoot(_definition);
             int idleLoopId = SkinDefinition.GetTimelineId(TargetAnimationState.IdleLoop);
             int sleepingId = SkinDefinition.GetTimelineId(TargetAnimationState.Sleeping);
-            BuildParts(_definition, TargetObject, parts, idleLoopId, sleepingId);
+            BuildParts(_definition, TargetObject, parts, idleLoopId, sleepingId, SkinDefinition.Layers);
             BuildRootTimelines(_definition, TargetObject, idleLoopId, sleepingId);
 
             FlashXmlAnimationDefinition sleepOverlayDefinition = FlashXmlImporter.ParseFile(
@@ -534,14 +534,27 @@ namespace CutTheRopeDX.GameMain
         /// <param name="targetParts">Collection that receives the created image parts.</param>
         /// <param name="idleLoopTimelineId">Timeline ID that should loop as the idle animation.</param>
         /// <param name="sleepingTimelineId">Timeline ID that should loop as the sleeping animation.</param>
+        /// <param name="layerGroups">
+        /// Layer groups to build, or <see langword="null"/> to build every part. Parts named <c>group/part</c>
+        /// whose group is not listed are skipped entirely; actions aimed at them resolve to nothing.
+        /// </param>
         internal static void BuildParts(FlashXmlAnimationDefinition definition, GameObject rootObject,
-            List<Image> targetParts, int idleLoopTimelineId, int sleepingTimelineId)
+            List<Image> targetParts, int idleLoopTimelineId, int sleepingTimelineId,
+            IReadOnlyCollection<string> layerGroups = null)
         {
             // First pass: create all parts so cross-part action targets can be resolved.
             Dictionary<string, Image> partsByName = new(definition.Parts.Count);
+            List<FlashXmlPartDefinition> builtDefinitions = new(definition.Parts.Count);
+            int firstNewPart = targetParts.Count;
             for (int i = 0; i < definition.Parts.Count; i++)
             {
                 FlashXmlPartDefinition partDefinition = definition.Parts[i];
+                if (!IsPartIncluded(partDefinition.Name, layerGroups))
+                {
+                    continue;
+                }
+
+                builtDefinitions.Add(partDefinition);
 
                 FlashXmlImage part = Image.InitializeFromResource(new FlashXmlImage(), partDefinition.TextureResourceName);
                 part.anchor = 9;
@@ -564,11 +577,42 @@ namespace CutTheRopeDX.GameMain
             }
 
             // Second pass: build timelines now that all parts exist for cross-part linking.
-            for (int i = 0; i < definition.Parts.Count; i++)
+            for (int i = 0; i < builtDefinitions.Count; i++)
             {
-                BuildTimelines((FlashXmlImage)targetParts[i], definition.Parts[i], partsByName,
+                BuildTimelines((FlashXmlImage)targetParts[firstNewPart + i], builtDefinitions[i], partsByName,
                     idleLoopTimelineId, sleepingTimelineId);
             }
+        }
+
+        /// <summary>
+        /// Whether a part belongs to the layer groups a skin builds.
+        /// </summary>
+        /// <param name="partName">Exported part name; <c>group/part</c> marks an optional layer group.</param>
+        /// <param name="layerGroups">Groups to build, or <see langword="null"/> to build every part.</param>
+        /// <returns><see langword="true"/> when the part has no group or its group is listed.</returns>
+        internal static bool IsPartIncluded(string partName, IReadOnlyCollection<string> layerGroups)
+        {
+            if (layerGroups == null || string.IsNullOrEmpty(partName))
+            {
+                return true;
+            }
+
+            int slash = partName.IndexOf('/', StringComparison.Ordinal);
+            if (slash < 0)
+            {
+                return true;
+            }
+
+            string group = partName[..slash];
+            foreach (string listed in layerGroups)
+            {
+                if (string.Equals(listed, group, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
