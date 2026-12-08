@@ -323,7 +323,7 @@ namespace CutTheRopeDX.Tests
             Preferences.SetIntForKey(0, "PREFS_SELECTED_OMNOM", false);
             try
             {
-                WithTimeTravelGame(0, 0, (_, scene) =>
+                WithTimeTravelGame(0, 0, (controller, scene) =>
                 {
                     TargetContext target = scene.Targets[0];
                     CharAnimations omNom = Assert.IsType<CharAnimations>(target.targetObject);
