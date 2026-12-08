@@ -239,7 +239,7 @@ namespace CutTheRopeDX.GameMain
                 tutorialDirector.PresentationPaused = false;
                 ShowGreeting();
             };
-            targets[index].isDoingTTArrival = true;
+            targets[index].awayInTimeSpiral = true;
             dd.CallObjectSelectorParamafterDelay(new DelayedDispatcher.DispatchFunc(Selector_timeTravelArrivalFlash), null, TimeTravelArrivalFlash);
             dd.CallObjectSelectorParamafterDelay(new DelayedDispatcher.DispatchFunc(Selector_openTimeTravelSpiral), null, TimeTravelSpiralOpens);
             dd.CallObjectSelectorParamafterDelay(new DelayedDispatcher.DispatchFunc(Selector_timeTravelStepOut), null, TimeTravelArrivalStep);
@@ -311,7 +311,7 @@ namespace CutTheRopeDX.GameMain
                 return;
             }
             TargetContext target = targets[TimeTravelSpiralTarget];
-            target.isDoingTTArrival = false;
+            target.awayInTimeSpiral = false;
             target.animation?.Play(TargetAnimationState.LevelIntro);
         }
 

@@ -28,9 +28,10 @@ namespace CutTheRopeDX.GameMain
         public TargetIdleState Idle { get; } = new(blinkCountdown, idleCountdown);
 
         /// <summary>
-        /// Whether Om Nom is yet to come out of the spiral.
-        /// See <see cref="GameScene.BeginTimeTravelArrival"/> and <see cref="GameScene.Selector_timeTravelStepOut"/>.
+        /// Whether Om Nom has yet to step out of the time spiral, and so is not drawn.
+        /// Kept apart from <see cref="BaseElement.visible"/>, which character animations clear on
+        /// the base sheet while a reaction plays from another sheet.
         /// </summary>
-        public bool isDoingTTArrival;
+        public bool awayInTimeSpiral;
     }
 }

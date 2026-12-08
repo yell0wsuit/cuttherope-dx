@@ -11,6 +11,18 @@ namespace CutTheRopeDX.GameMain
 {
     internal sealed partial class GameScene
     {
+        /// <summary>
+        /// Whether the scene draws an Om Nom this frame. His own <see cref="BaseElement.visible"/>
+        /// is deliberately ignored: character animations clear it on the base sheet while a
+        /// reaction plays from another sheet, and that reaction must still be drawn.
+        /// </summary>
+        /// <param name="target">The Om Nom to check.</param>
+        /// <returns><see langword="true"/> when he exists and is not away in the time spiral.</returns>
+        private static bool ShouldDrawTarget(TargetContext target)
+        {
+            return target.targetObject != null && !target.awayInTimeSpiral;
+        }
+
         /// <inheritdoc />
         public override void Draw()
         {
@@ -127,7 +139,7 @@ namespace CutTheRopeDX.GameMain
             support.Draw();
             waterLayer?.DrawBack();
             DrawTimeTravelSpiral(0);
-            if (IsDoingTTArrival == false)
+            if (targets.Count > 0 && ShouldDrawTarget(targets[0]))
             {
                 TargetObject.Draw();
                 TargetAnimation?.DrawSleepOverlays();
@@ -138,7 +150,7 @@ namespace CutTheRopeDX.GameMain
                 TargetContext t = targets[ti];
                 t.support?.Draw();
                 DrawTimeTravelSpiral(ti);
-                if (!t.isDoingTTArrival)
+                if (ShouldDrawTarget(t))
                 {
                     t.targetObject.Draw();
                     t.animation?.DrawSleepOverlays();
