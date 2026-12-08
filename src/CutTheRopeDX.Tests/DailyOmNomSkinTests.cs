@@ -1,8 +1,12 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 
 using CutTheRopeDX.Framework.Core;
+using CutTheRopeDX.Framework.Helpers;
+using CutTheRopeDX.Framework.Visual;
 using CutTheRopeDX.GameMain;
 
 using Xunit;
@@ -111,6 +115,49 @@ namespace CutTheRopeDX.Tests
 
             Assert.True(backend.IsPlaying(TargetAnimationState.Sleeping));
             Assert.InRange(frames, 20, 30);
+        }
+
+        [Theory]
+        [InlineData("OM_NOM_DAILY_PIRATE")]
+        [InlineData("OM_NOM_DAILY_CINEMA_GLASSES")]
+        public void ChewingMovesNothingBetweenFrames(string id)
+        {
+            // Daily's Chew is stepped: hats and glasses take a new pose only when the body takes a new frame.
+            FlashXmlTargetAnimationBackend backend = Backend(id);
+            backend.Initialize(null);
+            backend.Play(TargetAnimationState.Chewing);
+
+            string previousFrame = null;
+            string previousPose = null;
+            for (int tick = 0; tick < 60; tick++)
+            {
+                (string frame, string pose) = Snapshot(backend.TargetObject);
+                if (frame == previousFrame)
+                {
+                    Assert.True(pose == previousPose, $"{id} tick {tick}: moved without a frame change\n{previousPose}\n{pose}");
+                }
+
+                previousFrame = frame;
+                previousPose = pose;
+                backend.TargetObject.Update(1f / 60f);
+            }
+        }
+
+        private static (string Frame, string Pose) Snapshot(GameObject root)
+        {
+            StringBuilder frame = new();
+            StringBuilder pose = new();
+            for (int i = 0; i < root.ChildsCount(); i++)
+            {
+                if (root.GetChild(i) is Image image && image.visible)
+                {
+                    _ = frame.Append(CultureInfo.InvariantCulture, $"{image.quadToDraw} ");
+                    _ = pose.Append(CultureInfo.InvariantCulture,
+                        $"[{image.quadToDraw} {image.x:F2},{image.y:F2} {image.scaleX:F3},{image.scaleY:F3} {image.rotation:F2}] ");
+                }
+            }
+
+            return (frame.ToString(), pose.ToString());
         }
 
         [Fact]
