@@ -249,7 +249,11 @@ namespace CutTheRopeDX.GameMain
                 startWithGreeting,
                 [.. uniqueSounds],
                 ReadStringArray(entry, "atlases"),
-                ReadStringArray(entry, "layers"));
+                ReadStringArray(entry, "layers"),
+                entry.TryGetProperty("soundSet", out JsonElement soundSetElement)
+                    && soundSetElement.ValueKind == JsonValueKind.String
+                        ? soundSetElement.GetString()
+                        : null);
         }
 
         /// <summary>

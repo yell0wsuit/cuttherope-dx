@@ -607,7 +607,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CINEMA_GLASSES",
@@ -644,7 +645,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_BEACH_GLASSES",
@@ -681,7 +683,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_BEIGE_HAT_RED_RIBBON",
@@ -718,7 +721,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_BEIGE_HAT_RED_RIBBON_BEACH_GLASSES",
@@ -755,7 +759,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_RED_BASEBALL_HAT",
@@ -792,7 +797,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_FRENCH_HAT",
@@ -829,7 +835,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_SANTA_ELF",
@@ -866,7 +873,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_WINTER_YELLOW_BLUE",
@@ -903,7 +911,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CUPID",
@@ -940,7 +949,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_WITCH_HAT",
@@ -977,7 +987,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CHINA_STRAW_HAT",
@@ -1014,7 +1025,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_ENGINEER",
@@ -1051,7 +1063,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_SPACE",
@@ -1088,7 +1101,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_PIRATE",
@@ -1125,7 +1139,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CIRCUS",
@@ -1162,7 +1177,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_MAGNET",
@@ -1199,7 +1215,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CHINA",
@@ -1236,7 +1253,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_AN",
@@ -1273,7 +1291,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CAPTAIN",
@@ -1310,7 +1329,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_SANTA",
@@ -1347,7 +1367,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_DISCO",
@@ -1384,7 +1405,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_VALENTINE_2",
@@ -1421,7 +1443,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CASTLE",
@@ -1458,7 +1481,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_FISHING",
@@ -1495,7 +1519,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_BATHROOM",
@@ -1532,7 +1557,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_HAUNTED",
@@ -1569,7 +1595,8 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     },
     {
         "id": "OM_NOM_DAILY_CAMP",
@@ -1606,6 +1633,7 @@
         "slowTimelines": [],
         "idleVariants": [1, 2],
         "idleToSleepTrimFrames": 0,
-        "uniqueSounds": ["MonsterGreeting", "MonsterExcited"]
+        "soundSet": "Daily",
+        "uniqueSounds": ["MonsterGreeting", "MonsterChewing", "MonsterClose", "MonsterOpen", "MonsterSad"]
     }
 ]

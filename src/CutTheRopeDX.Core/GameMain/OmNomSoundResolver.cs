@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Globalization;
+
+using CutTheRopeDX.Framework.Helpers;
 
 namespace CutTheRopeDX.GameMain
 {
@@ -24,29 +27,45 @@ namespace CutTheRopeDX.GameMain
         };
 
         /// <summary>
-        /// Resolves a classic Om Nom sound to a themed replacement when the selected skin supports it.
+        /// Resolves a classic Om Nom sound to a themed replacement when the selected skin supports it, picking
+        /// one at random when the skin recorded several takes.
         /// </summary>
         /// <param name="skinDefinition">Skin definition to resolve against, or <see langword="null" /> for the classic skin.</param>
         /// <param name="classicSoundResourceName">Classic sound resource name.</param>
         /// <returns>The themed sound resource, the original classic resource, or <see langword="null" /> when an opt-in-only sound is unavailable.</returns>
         public static string ResolveSoundResource(OmNomSkinDefinition skinDefinition, string classicSoundResourceName)
         {
+            IReadOnlyList<string> candidates = ResolveSoundResources(skinDefinition, classicSoundResourceName);
+            return candidates.Count switch
+            {
+                0 => null,
+                1 => candidates[0],
+                _ => candidates[MathHelper.RND_RANGE(0, candidates.Count - 1)],
+            };
+        }
+
+        /// <summary>
+        /// Every sound a skin may play for a classic Om Nom sound: its themed takes, or the classic sound.
+        /// </summary>
+        /// <param name="skinDefinition">Skin definition to resolve against, or <see langword="null" /> for the classic skin.</param>
+        /// <param name="classicSoundResourceName">Classic sound resource name.</param>
+        /// <returns>The resources playback picks from; empty when an opt-in-only sound is unavailable.</returns>
+        public static IReadOnlyList<string> ResolveSoundResources(OmNomSkinDefinition skinDefinition, string classicSoundResourceName)
+        {
             if (string.IsNullOrWhiteSpace(classicSoundResourceName))
             {
-                return classicSoundResourceName;
+                return [classicSoundResourceName];
             }
 
             bool isOptInOnlySound = classicSoundResourceName is Resources.Snd.MonsterExcited or Resources.Snd.MonsterGreeting;
+            if (skinDefinition == null || !skinDefinition.HasUniqueSound(classicSoundResourceName))
+            {
+                return isOptInOnlySound ? [] : [classicSoundResourceName];
+            }
 
-            return skinDefinition == null
-                ? isOptInOnlySound
-                    ? null
-                    : classicSoundResourceName
-                : isOptInOnlySound && !skinDefinition.HasUniqueSound(classicSoundResourceName)
-                ? null
-                : !skinDefinition.HasUniqueSound(classicSoundResourceName)
-                ? classicSoundResourceName
-                : ResolveThemedSoundResourceName(skinDefinition.Name, classicSoundResourceName);
+            List<string> themed = ResolveThemedSoundResourceNames(
+                skinDefinition.SoundSet ?? ("TT" + skinDefinition.Name), classicSoundResourceName);
+            return themed.Count > 0 ? themed : [classicSoundResourceName];
         }
 
         /// <summary>
@@ -72,23 +91,35 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Builds and resolves the themed sound resource name for a specific skin and classic sound.
+        /// Resolves a skin's takes of a classic sound: <c>&lt;set&gt;&lt;suffix&gt;</c>, then
+        /// <c>&lt;set&gt;&lt;suffix&gt;02</c>, <c>03</c> and so on while they exist.
         /// </summary>
-        /// <param name="skinName">Name of the themed Om Nom skin.</param>
+        /// <param name="soundSet">Identifier prefix of the skin's recordings.</param>
         /// <param name="classicSoundResourceName">Classic sound resource name.</param>
-        /// <returns>The resolved themed sound resource name, or the original classic resource name when no themed resource exists.</returns>
-        private static string ResolveThemedSoundResourceName(string skinName, string classicSoundResourceName)
+        /// <returns>The themed sound resource names; empty when the skin recorded none.</returns>
+        private static List<string> ResolveThemedSoundResourceNames(string soundSet, string classicSoundResourceName)
         {
-            if (string.IsNullOrWhiteSpace(skinName)
+            List<string> takes = [];
+            if (string.IsNullOrWhiteSpace(soundSet)
                 || !ThemedIdentifierSuffixesByClassicSound.TryGetValue(classicSoundResourceName, out string suffix))
             {
-                return classicSoundResourceName;
+                return takes;
             }
 
-            string themedSoundIdentifier = "TT" + skinName + suffix;
-            return Resources.TryResolveSoundIdentifier(themedSoundIdentifier, out string themedSoundResourceName)
-                ? themedSoundResourceName
-                : classicSoundResourceName;
+            string identifier = soundSet + suffix;
+            if (!Resources.TryResolveSoundIdentifier(identifier, out string first))
+            {
+                return takes;
+            }
+
+            takes.Add(first);
+            for (int take = 2; Resources.TryResolveSoundIdentifier(
+                identifier + take.ToString("D2", CultureInfo.InvariantCulture), out string next); take++)
+            {
+                takes.Add(next);
+            }
+
+            return takes;
         }
     }
 }

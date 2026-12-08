@@ -502,7 +502,7 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Adds the sound a target actually plays for a classic clip, following the same skin
+        /// Adds the sounds a target may play for a classic clip, following the same skin
         /// resolution that playback uses so themed skins warm their own recordings.
         /// </summary>
         /// <param name="resources">The destination set being accumulated.</param>
@@ -510,8 +510,8 @@ namespace CutTheRopeDX.GameMain
         /// <param name="classicSoundResourceName">The classic clip the target would ask for.</param>
         private static void AddOmNomSound(HashSet<string> resources, OmNomSkinDefinition skin, string classicSoundResourceName)
         {
-            // Resolves to null for clips a skin opts out of, which the final filter drops.
-            _ = resources.Add(OmNomSoundResolver.ResolveSoundResource(skin, classicSoundResourceName));
+            // Every variant playback may pick; none for clips a skin opts out of.
+            resources.UnionWith(OmNomSoundResolver.ResolveSoundResources(skin, classicSoundResourceName));
         }
 
         /// <summary>
