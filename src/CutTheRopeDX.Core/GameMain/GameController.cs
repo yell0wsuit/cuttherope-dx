@@ -394,9 +394,30 @@ namespace CutTheRopeDX.GameMain
             Image star1 = (Image)boxOpenClose.result.GetChildWithName("star1");
             Image star2 = (Image)boxOpenClose.result.GetChildWithName("star2");
             Image star3 = (Image)boxOpenClose.result.GetChildWithName("star3");
-            star1.SetDrawQuad(result.StarsCollected > 0 ? 13 : 14);
-            star2.SetDrawQuad(result.StarsCollected > 1 ? 13 : 14);
-            star3.SetDrawQuad(result.StarsCollected > 2 ? 13 : 14);
+            Image starExpanded = (Image)boxOpenClose.result.GetChildWithName("starExpanded");
+            Text starText = (Text)boxOpenClose.result.GetChildWithName("starText");
+            if (gameScene.levelStars > gameScene.levelStarsClassicHudMax)
+            {
+                star1.visible = false;
+                star2.visible = false;
+                star3.visible = false;
+                starExpanded.visible = true;
+                starText.visible = true;
+                starText.SetString($"{result.StarsCollected}/{gameScene.levelStars}");
+                starExpanded.x = star2.x - ((13 + starText.width) / 2);
+                starText.x = starExpanded.x + 8 + (starExpanded.width / 2);
+            }
+            else
+            {
+                star1.visible = true;
+                star2.visible = true;
+                star3.visible = true;
+                starExpanded.visible = false;
+                starText.visible = false;
+                star1.SetDrawQuad(result.StarsCollected > 0 ? 13 : 14);
+                star2.SetDrawQuad(result.StarsCollected > 1 ? 13 : 14);
+                star3.SetDrawQuad(result.StarsCollected > 2 ? 13 : 14);
+            }
             string clearText = result.StarsCollected switch
             {
                 int s when s >= gameScene.levelStars => "LEVEL_CLEARED4",
