@@ -386,6 +386,7 @@ namespace CutTheRopeDX.GameMain
             public const string HatHalloween = "hat_halloween";
             public const string HatXmas = "hat_xmas";
             public const string CharAnimationsPrehistoric = "char_animations_body_prehistoric";
+            public const string CharAnimationsDaily = "char_animations_daily";
             public const string ObjGun = "obj_gun";
             public const string ObjSticker = "obj_sticker";
             public const string ObjPump = "obj_pump";

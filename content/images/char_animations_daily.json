@@ -1,0 +1,3270 @@
+{
+    "frames": [
+        {
+            "filename": "Hat12_1.png",
+            "frame": {
+                "x": 2,
+                "y": 1796,
+                "w": 189,
+                "h": 153
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 189,
+                "h": 153
+            },
+            "sourceSize": {
+                "w": 189,
+                "h": 153
+            }
+        },
+        {
+            "filename": "Hat12_2.png",
+            "frame": {
+                "x": 193,
+                "y": 1796,
+                "w": 191,
+                "h": 152
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 191,
+                "h": 152
+            },
+            "sourceSize": {
+                "w": 191,
+                "h": 152
+            }
+        },
+        {
+            "filename": "Hat12_3.png",
+            "frame": {
+                "x": 386,
+                "y": 1796,
+                "w": 191,
+                "h": 152
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 191,
+                "h": 152
+            },
+            "sourceSize": {
+                "w": 191,
+                "h": 152
+            }
+        },
+        {
+            "filename": "Hat13_1b.png",
+            "frame": {
+                "x": 727,
+                "y": 881,
+                "w": 195,
+                "h": 190
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 195,
+                "h": 190
+            },
+            "sourceSize": {
+                "w": 195,
+                "h": 190
+            }
+        },
+        {
+            "filename": "Hat16_1.png",
+            "frame": {
+                "x": 656,
+                "y": 683,
+                "w": 206,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 196
+            }
+        },
+        {
+            "filename": "Hat16_2.png",
+            "frame": {
+                "x": 1516,
+                "y": 473,
+                "w": 206,
+                "h": 198
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 198
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 198
+            }
+        },
+        {
+            "filename": "Hat16_3.png",
+            "frame": {
+                "x": 447,
+                "y": 683,
+                "w": 207,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 207,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 207,
+                "h": 196
+            }
+        },
+        {
+            "filename": "Hat17_1.png",
+            "frame": {
+                "x": 1121,
+                "y": 1264,
+                "w": 209,
+                "h": 182
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 209,
+                "h": 182
+            },
+            "sourceSize": {
+                "w": 209,
+                "h": 182
+            }
+        },
+        {
+            "filename": "Hat17_2.png",
+            "frame": {
+                "x": 700,
+                "y": 1264,
+                "w": 209,
+                "h": 183
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 209,
+                "h": 183
+            },
+            "sourceSize": {
+                "w": 209,
+                "h": 183
+            }
+        },
+        {
+            "filename": "Hat17_3.png",
+            "frame": {
+                "x": 911,
+                "y": 1264,
+                "w": 208,
+                "h": 183
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 208,
+                "h": 183
+            },
+            "sourceSize": {
+                "w": 208,
+                "h": 183
+            }
+        },
+        {
+            "filename": "Hat18_1.png",
+            "frame": {
+                "x": 1277,
+                "y": 683,
+                "w": 156,
+                "h": 195
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 156,
+                "h": 195
+            },
+            "sourceSize": {
+                "w": 156,
+                "h": 195
+            }
+        },
+        {
+            "filename": "Hat18_2.png",
+            "frame": {
+                "x": 1724,
+                "y": 473,
+                "w": 158,
+                "h": 197
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 158,
+                "h": 197
+            },
+            "sourceSize": {
+                "w": 158,
+                "h": 197
+            }
+        },
+        {
+            "filename": "Hat18_3.png",
+            "frame": {
+                "x": 1355,
+                "y": 473,
+                "w": 159,
+                "h": 199
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 159,
+                "h": 199
+            },
+            "sourceSize": {
+                "w": 159,
+                "h": 199
+            }
+        },
+        {
+            "filename": "Hat19_1.png",
+            "frame": {
+                "x": 1044,
+                "y": 1796,
+                "w": 219,
+                "h": 150
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 219,
+                "h": 150
+            },
+            "sourceSize": {
+                "w": 219,
+                "h": 150
+            }
+        },
+        {
+            "filename": "Hat19_2.png",
+            "frame": {
+                "x": 808,
+                "y": 1796,
+                "w": 234,
+                "h": 150
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 234,
+                "h": 150
+            },
+            "sourceSize": {
+                "w": 234,
+                "h": 150
+            }
+        },
+        {
+            "filename": "Hat19_3.png",
+            "frame": {
+                "x": 579,
+                "y": 1796,
+                "w": 227,
+                "h": 151
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 227,
+                "h": 151
+            },
+            "sourceSize": {
+                "w": 227,
+                "h": 151
+            }
+        },
+        {
+            "filename": "Hat20_1.png",
+            "frame": {
+                "x": 1452,
+                "y": 1449,
+                "w": 196,
+                "h": 169
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 196,
+                "h": 169
+            },
+            "sourceSize": {
+                "w": 196,
+                "h": 169
+            }
+        },
+        {
+            "filename": "Hat20_2.png",
+            "frame": {
+                "x": 1650,
+                "y": 1449,
+                "w": 191,
+                "h": 169
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 191,
+                "h": 169
+            },
+            "sourceSize": {
+                "w": 191,
+                "h": 169
+            }
+        },
+        {
+            "filename": "Hat20_3.png",
+            "frame": {
+                "x": 1042,
+                "y": 1449,
+                "w": 199,
+                "h": 173
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 199,
+                "h": 173
+            },
+            "sourceSize": {
+                "w": 199,
+                "h": 173
+            }
+        },
+        {
+            "filename": "Hat21_01.png",
+            "frame": {
+                "x": 1637,
+                "y": 1796,
+                "w": 225,
+                "h": 135
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 225,
+                "h": 135
+            },
+            "sourceSize": {
+                "w": 225,
+                "h": 135
+            }
+        },
+        {
+            "filename": "Hat21_02.png",
+            "frame": {
+                "x": 1265,
+                "y": 1796,
+                "w": 225,
+                "h": 137
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 225,
+                "h": 137
+            },
+            "sourceSize": {
+                "w": 225,
+                "h": 137
+            }
+        },
+        {
+            "filename": "Hat21_03.png",
+            "frame": {
+                "x": 258,
+                "y": 1951,
+                "w": 225,
+                "h": 132
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 225,
+                "h": 132
+            },
+            "sourceSize": {
+                "w": 225,
+                "h": 132
+            }
+        },
+        {
+            "filename": "OmNomBlink1.png",
+            "frame": {
+                "x": 708,
+                "y": 2204,
+                "w": 159,
+                "h": 95
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 159,
+                "h": 95
+            },
+            "sourceSize": {
+                "w": 159,
+                "h": 95
+            }
+        },
+        {
+            "filename": "OmNomBlink2.png",
+            "frame": {
+                "x": 543,
+                "y": 2204,
+                "w": 163,
+                "h": 95
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 163,
+                "h": 95
+            },
+            "sourceSize": {
+                "w": 163,
+                "h": 95
+            }
+        },
+        {
+            "filename": "OmNomChew1.png",
+            "frame": {
+                "x": 776,
+                "y": 1449,
+                "w": 264,
+                "h": 173
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 264,
+                "h": 173
+            },
+            "sourceSize": {
+                "w": 264,
+                "h": 173
+            }
+        },
+        {
+            "filename": "OmNomChew1_1.png",
+            "frame": {
+                "x": 1752,
+                "y": 2313,
+                "w": 62,
+                "h": 69
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 62,
+                "h": 69
+            },
+            "sourceSize": {
+                "w": 62,
+                "h": 69
+            }
+        },
+        {
+            "filename": "OmNomChew2.png",
+            "frame": {
+                "x": 2,
+                "y": 1074,
+                "w": 212,
+                "h": 188
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 212,
+                "h": 188
+            },
+            "sourceSize": {
+                "w": 212,
+                "h": 188
+            }
+        },
+        {
+            "filename": "OmNomChew2_1.png",
+            "frame": {
+                "x": 524,
+                "y": 2393,
+                "w": 70,
+                "h": 62
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 70,
+                "h": 62
+            },
+            "sourceSize": {
+                "w": 70,
+                "h": 62
+            }
+        },
+        {
+            "filename": "OmNomChew3.png",
+            "frame": {
+                "x": 522,
+                "y": 473,
+                "w": 205,
+                "h": 204
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 205,
+                "h": 204
+            },
+            "sourceSize": {
+                "w": 205,
+                "h": 204
+            }
+        },
+        {
+            "filename": "OmNomChew3_1.png",
+            "frame": {
+                "x": 148,
+                "y": 2393,
+                "w": 62,
+                "h": 65
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 62,
+                "h": 65
+            },
+            "sourceSize": {
+                "w": 62,
+                "h": 65
+            }
+        },
+        {
+            "filename": "OmNomEat1.png",
+            "frame": {
+                "x": 232,
+                "y": 683,
+                "w": 213,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 213,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 213,
+                "h": 196
+            }
+        },
+        {
+            "filename": "OmNomExc1.png",
+            "frame": {
+                "x": 1491,
+                "y": 1628,
+                "w": 214,
+                "h": 159
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 214,
+                "h": 159
+            },
+            "sourceSize": {
+                "w": 214,
+                "h": 159
+            }
+        },
+        {
+            "filename": "OmNomExc1_1.png",
+            "frame": {
+                "x": 1730,
+                "y": 2204,
+                "w": 52,
+                "h": 79
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 52,
+                "h": 79
+            },
+            "sourceSize": {
+                "w": 52,
+                "h": 79
+            }
+        },
+        {
+            "filename": "OmNomExc2.png",
+            "frame": {
+                "x": 1332,
+                "y": 1264,
+                "w": 211,
+                "h": 181
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 211,
+                "h": 181
+            },
+            "sourceSize": {
+                "w": 211,
+                "h": 181
+            }
+        },
+        {
+            "filename": "OmNomExc2_1.png",
+            "frame": {
+                "x": 391,
+                "y": 2313,
+                "w": 56,
+                "h": 77
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 56,
+                "h": 77
+            },
+            "sourceSize": {
+                "w": 56,
+                "h": 77
+            }
+        },
+        {
+            "filename": "OmNomExc3.png",
+            "frame": {
+                "x": 729,
+                "y": 473,
+                "w": 199,
+                "h": 202
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 199,
+                "h": 202
+            },
+            "sourceSize": {
+                "w": 199,
+                "h": 202
+            }
+        },
+        {
+            "filename": "OmNomExc3_1.png",
+            "frame": {
+                "x": 522,
+                "y": 2313,
+                "w": 61,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 61,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 61,
+                "h": 76
+            }
+        },
+        {
+            "filename": "OmNomExc4.png",
+            "frame": {
+                "x": 510,
+                "y": 256,
+                "w": 192,
+                "h": 212
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 192,
+                "h": 212
+            },
+            "sourceSize": {
+                "w": 192,
+                "h": 212
+            }
+        },
+        {
+            "filename": "OmNomExc4_1.png",
+            "frame": {
+                "x": 1613,
+                "y": 2313,
+                "w": 68,
+                "h": 71
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 68,
+                "h": 71
+            },
+            "sourceSize": {
+                "w": 68,
+                "h": 71
+            }
+        },
+        {
+            "filename": "OmNomExc5.png",
+            "frame": {
+                "x": 1118,
+                "y": 256,
+                "w": 196,
+                "h": 211
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 196,
+                "h": 211
+            },
+            "sourceSize": {
+                "w": 196,
+                "h": 211
+            }
+        },
+        {
+            "filename": "OmNomExc5_1.png",
+            "frame": {
+                "x": 1683,
+                "y": 2313,
+                "w": 67,
+                "h": 70
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 67,
+                "h": 70
+            },
+            "sourceSize": {
+                "w": 67,
+                "h": 70
+            }
+        },
+        {
+            "filename": "OmNomExc6.png",
+            "frame": {
+                "x": 930,
+                "y": 473,
+                "w": 199,
+                "h": 202
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 199,
+                "h": 202
+            },
+            "sourceSize": {
+                "w": 199,
+                "h": 202
+            }
+        },
+        {
+            "filename": "OmNomExc6_1.png",
+            "frame": {
+                "x": 585,
+                "y": 2313,
+                "w": 59,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 59,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 59,
+                "h": 76
+            }
+        },
+        {
+            "filename": "OmNomExc7.png",
+            "frame": {
+                "x": 1072,
+                "y": 683,
+                "w": 203,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 203,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 203,
+                "h": 196
+            }
+        },
+        {
+            "filename": "OmNomExc7_1.png",
+            "frame": {
+                "x": 1542,
+                "y": 2313,
+                "w": 69,
+                "h": 71
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 69,
+                "h": 71
+            },
+            "sourceSize": {
+                "w": 69,
+                "h": 71
+            }
+        },
+        {
+            "filename": "OmNomGreet1.png",
+            "frame": {
+                "x": 912,
+                "y": 256,
+                "w": 204,
+                "h": 211
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 204,
+                "h": 211
+            },
+            "sourceSize": {
+                "w": 204,
+                "h": 211
+            }
+        },
+        {
+            "filename": "OmNomGreet1_1.png",
+            "frame": {
+                "x": 1382,
+                "y": 2313,
+                "w": 70,
+                "h": 72
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 70,
+                "h": 72
+            },
+            "sourceSize": {
+                "w": 70,
+                "h": 72
+            }
+        },
+        {
+            "filename": "OmNomGreet2.png",
+            "frame": {
+                "x": 1131,
+                "y": 473,
+                "w": 222,
+                "h": 199
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 222,
+                "h": 199
+            },
+            "sourceSize": {
+                "w": 222,
+                "h": 199
+            }
+        },
+        {
+            "filename": "OmNomGreet2_1.png",
+            "frame": {
+                "x": 1617,
+                "y": 2204,
+                "w": 52,
+                "h": 84
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 52,
+                "h": 84
+            },
+            "sourceSize": {
+                "w": 52,
+                "h": 84
+            }
+        },
+        {
+            "filename": "OmNomGreet3.png",
+            "frame": {
+                "x": 884,
+                "y": 2,
+                "w": 217,
+                "h": 227
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 217,
+                "h": 227
+            },
+            "sourceSize": {
+                "w": 217,
+                "h": 227
+            }
+        },
+        {
+            "filename": "OmNomGreet3_1.png",
+            "frame": {
+                "x": 449,
+                "y": 2313,
+                "w": 71,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 71,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 71,
+                "h": 76
+            }
+        },
+        {
+            "filename": "OmNomGreet4.png",
+            "frame": {
+                "x": 2,
+                "y": 683,
+                "w": 228,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 228,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 228,
+                "h": 196
+            }
+        },
+        {
+            "filename": "OmNomGreet4_1.png",
+            "frame": {
+                "x": 1454,
+                "y": 2313,
+                "w": 86,
+                "h": 71
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 86,
+                "h": 71
+            },
+            "sourceSize": {
+                "w": 86,
+                "h": 71
+            }
+        },
+        {
+            "filename": "OmNomGreet5.png",
+            "frame": {
+                "x": 1435,
+                "y": 683,
+                "w": 212,
+                "h": 194
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 212,
+                "h": 194
+            },
+            "sourceSize": {
+                "w": 212,
+                "h": 194
+            }
+        },
+        {
+            "filename": "OmNomGreet5_1.png",
+            "frame": {
+                "x": 432,
+                "y": 2204,
+                "w": 45,
+                "h": 99
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 45,
+                "h": 99
+            },
+            "sourceSize": {
+                "w": 45,
+                "h": 99
+            }
+        },
+        {
+            "filename": "OmNomIdle1.png",
+            "frame": {
+                "x": 216,
+                "y": 1074,
+                "w": 209,
+                "h": 188
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 209,
+                "h": 188
+            },
+            "sourceSize": {
+                "w": 209,
+                "h": 188
+            }
+        },
+        {
+            "filename": "OmNomIdle1_1.png",
+            "frame": {
+                "x": 64,
+                "y": 2393,
+                "w": 82,
+                "h": 65
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 82,
+                "h": 65
+            },
+            "sourceSize": {
+                "w": 82,
+                "h": 65
+            }
+        },
+        {
+            "filename": "OmNomIdle2.png",
+            "frame": {
+                "x": 655,
+                "y": 1074,
+                "w": 214,
+                "h": 187
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 214,
+                "h": 187
+            },
+            "sourceSize": {
+                "w": 214,
+                "h": 187
+            }
+        },
+        {
+            "filename": "OmNomIdle2_1.png",
+            "frame": {
+                "x": 1877,
+                "y": 2313,
+                "w": 81,
+                "h": 67
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 81,
+                "h": 67
+            },
+            "sourceSize": {
+                "w": 81,
+                "h": 67
+            }
+        },
+        {
+            "filename": "OmNomIdle3.png",
+            "frame": {
+                "x": 265,
+                "y": 1264,
+                "w": 218,
+                "h": 183
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 218,
+                "h": 183
+            },
+            "sourceSize": {
+                "w": 218,
+                "h": 183
+            }
+        },
+        {
+            "filename": "OmNomIdle3_1.png",
+            "frame": {
+                "x": 1302,
+                "y": 2313,
+                "w": 78,
+                "h": 74
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 78,
+                "h": 74
+            },
+            "sourceSize": {
+                "w": 78,
+                "h": 74
+            }
+        },
+        {
+            "filename": "OmNomIdle4.png",
+            "frame": {
+                "x": 864,
+                "y": 683,
+                "w": 206,
+                "h": 196
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 196
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 196
+            }
+        },
+        {
+            "filename": "OmNomIdle4_1.png",
+            "frame": {
+                "x": 284,
+                "y": 2393,
+                "w": 80,
+                "h": 63
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 80,
+                "h": 63
+            },
+            "sourceSize": {
+                "w": 80,
+                "h": 63
+            }
+        },
+        {
+            "filename": "OmNomIdle5.png",
+            "frame": {
+                "x": 1649,
+                "y": 683,
+                "w": 214,
+                "h": 191
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 214,
+                "h": 191
+            },
+            "sourceSize": {
+                "w": 214,
+                "h": 191
+            }
+        },
+        {
+            "filename": "OmNomIdle5_1.png",
+            "frame": {
+                "x": 837,
+                "y": 2313,
+                "w": 81,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 81,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 81,
+                "h": 75
+            }
+        },
+        {
+            "filename": "OmNomIdle6.png",
+            "frame": {
+                "x": 1829,
+                "y": 1074,
+                "w": 207,
+                "h": 184
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 207,
+                "h": 184
+            },
+            "sourceSize": {
+                "w": 207,
+                "h": 184
+            }
+        },
+        {
+            "filename": "OmNomIdle6_1.png",
+            "frame": {
+                "x": 1421,
+                "y": 2204,
+                "w": 57,
+                "h": 89
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 57,
+                "h": 89
+            },
+            "sourceSize": {
+                "w": 57,
+                "h": 89
+            }
+        },
+        {
+            "filename": "OmNomIdle7.png",
+            "frame": {
+                "x": 1232,
+                "y": 881,
+                "w": 207,
+                "h": 189
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 207,
+                "h": 189
+            },
+            "sourceSize": {
+                "w": 207,
+                "h": 189
+            }
+        },
+        {
+            "filename": "OmNomIdle7_1.png",
+            "frame": {
+                "x": 1480,
+                "y": 2204,
+                "w": 78,
+                "h": 87
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 78,
+                "h": 87
+            },
+            "sourceSize": {
+                "w": 78,
+                "h": 87
+            }
+        },
+        {
+            "filename": "OmNomIdle8.png",
+            "frame": {
+                "x": 485,
+                "y": 1264,
+                "w": 213,
+                "h": 183
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 213,
+                "h": 183
+            },
+            "sourceSize": {
+                "w": 213,
+                "h": 183
+            }
+        },
+        {
+            "filename": "OmNomIdle8_1.png",
+            "frame": {
+                "x": 1368,
+                "y": 2204,
+                "w": 51,
+                "h": 92
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 51,
+                "h": 92
+            },
+            "sourceSize": {
+                "w": 51,
+                "h": 92
+            }
+        },
+        {
+            "filename": "OmNomIdle9.png",
+            "frame": {
+                "x": 1089,
+                "y": 1074,
+                "w": 213,
+                "h": 186
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 213,
+                "h": 186
+            },
+            "sourceSize": {
+                "w": 213,
+                "h": 186
+            }
+        },
+        {
+            "filename": "OmNomIdle9_1.png",
+            "frame": {
+                "x": 479,
+                "y": 2204,
+                "w": 62,
+                "h": 98
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 62,
+                "h": 98
+            },
+            "sourceSize": {
+                "w": 62,
+                "h": 98
+            }
+        },
+        {
+            "filename": "OmNomSad1.png",
+            "frame": {
+                "x": 2,
+                "y": 1628,
+                "w": 208,
+                "h": 166
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 208,
+                "h": 166
+            },
+            "sourceSize": {
+                "w": 208,
+                "h": 166
+            }
+        },
+        {
+            "filename": "OmNomSad1_1.png",
+            "frame": {
+                "x": 596,
+                "y": 2393,
+                "w": 69,
+                "h": 61
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 69,
+                "h": 61
+            },
+            "sourceSize": {
+                "w": 69,
+                "h": 61
+            }
+        },
+        {
+            "filename": "OmNomSad2.png",
+            "frame": {
+                "x": 1243,
+                "y": 1449,
+                "w": 207,
+                "h": 172
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 207,
+                "h": 172
+            },
+            "sourceSize": {
+                "w": 207,
+                "h": 172
+            }
+        },
+        {
+            "filename": "OmNomSad2_1.png",
+            "frame": {
+                "x": 1960,
+                "y": 2313,
+                "w": 66,
+                "h": 67
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 66,
+                "h": 67
+            },
+            "sourceSize": {
+                "w": 66,
+                "h": 67
+            }
+        },
+        {
+            "filename": "OmNomSad3.png",
+            "frame": {
+                "x": 2,
+                "y": 881,
+                "w": 206,
+                "h": 191
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 191
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 191
+            }
+        },
+        {
+            "filename": "OmNomSad3_1.png",
+            "frame": {
+                "x": 2,
+                "y": 2393,
+                "w": 60,
+                "h": 67
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 60,
+                "h": 67
+            },
+            "sourceSize": {
+                "w": 60,
+                "h": 67
+            }
+        },
+        {
+            "filename": "OmNomSad4_1.png",
+            "frame": {
+                "x": 1560,
+                "y": 2204,
+                "w": 55,
+                "h": 86
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 55,
+                "h": 86
+            },
+            "sourceSize": {
+                "w": 55,
+                "h": 86
+            }
+        },
+        {
+            "filename": "OmNomSad5_1.png",
+            "frame": {
+                "x": 1671,
+                "y": 2204,
+                "w": 57,
+                "h": 80
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 57,
+                "h": 80
+            },
+            "sourceSize": {
+                "w": 57,
+                "h": 80
+            }
+        },
+        {
+            "filename": "OmNomSad6.png",
+            "frame": {
+                "x": 210,
+                "y": 881,
+                "w": 206,
+                "h": 191
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 191
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 191
+            }
+        },
+        {
+            "filename": "OmNomSad6_1.png",
+            "frame": {
+                "x": 1816,
+                "y": 2313,
+                "w": 59,
+                "h": 68
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 59,
+                "h": 68
+            },
+            "sourceSize": {
+                "w": 59,
+                "h": 68
+            }
+        },
+        {
+            "filename": "OmNomSad7.png",
+            "frame": {
+                "x": 871,
+                "y": 1074,
+                "w": 216,
+                "h": 186
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 216,
+                "h": 186
+            },
+            "sourceSize": {
+                "w": 216,
+                "h": 186
+            }
+        },
+        {
+            "filename": "OmNomSad7_1.png",
+            "frame": {
+                "x": 212,
+                "y": 2393,
+                "w": 70,
+                "h": 64
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 70,
+                "h": 64
+            },
+            "sourceSize": {
+                "w": 70,
+                "h": 64
+            }
+        },
+        {
+            "filename": "OmNomSad8.png",
+            "frame": {
+                "x": 1752,
+                "y": 881,
+                "w": 225,
+                "h": 188
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 225,
+                "h": 188
+            },
+            "sourceSize": {
+                "w": 225,
+                "h": 188
+            }
+        },
+        {
+            "filename": "OmNomSad8_1.png",
+            "frame": {
+                "x": 445,
+                "y": 2393,
+                "w": 77,
+                "h": 62
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 77,
+                "h": 62
+            },
+            "sourceSize": {
+                "w": 77,
+                "h": 62
+            }
+        },
+        {
+            "filename": "OmNomSad9.png",
+            "frame": {
+                "x": 427,
+                "y": 1074,
+                "w": 226,
+                "h": 187
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 226,
+                "h": 187
+            },
+            "sourceSize": {
+                "w": 226,
+                "h": 187
+            }
+        },
+        {
+            "filename": "OmNomSad9_1.png",
+            "frame": {
+                "x": 366,
+                "y": 2393,
+                "w": 77,
+                "h": 63
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 77,
+                "h": 63
+            },
+            "sourceSize": {
+                "w": 77,
+                "h": 63
+            }
+        },
+        {
+            "filename": "SkinSpot.png",
+            "frame": {
+                "x": 840,
+                "y": 2393,
+                "w": 26,
+                "h": 26
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 26,
+                "h": 26
+            },
+            "sourceSize": {
+                "w": 26,
+                "h": 26
+            }
+        },
+        {
+            "filename": "StarOmNom.png",
+            "frame": {
+                "x": 1492,
+                "y": 1796,
+                "w": 143,
+                "h": 137
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 143,
+                "h": 137
+            },
+            "sourceSize": {
+                "w": 143,
+                "h": 137
+            }
+        },
+        {
+            "filename": "hat10_1.png",
+            "frame": {
+                "x": 424,
+                "y": 1628,
+                "w": 284,
+                "h": 161
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 284,
+                "h": 161
+            },
+            "sourceSize": {
+                "w": 284,
+                "h": 161
+            }
+        },
+        {
+            "filename": "hat10_2.png",
+            "frame": {
+                "x": 710,
+                "y": 1628,
+                "w": 284,
+                "h": 161
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 284,
+                "h": 161
+            },
+            "sourceSize": {
+                "w": 284,
+                "h": 161
+            }
+        },
+        {
+            "filename": "hat10_3.png",
+            "frame": {
+                "x": 996,
+                "y": 1628,
+                "w": 282,
+                "h": 161
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 282,
+                "h": 161
+            },
+            "sourceSize": {
+                "w": 282,
+                "h": 161
+            }
+        },
+        {
+            "filename": "hat14_1.png",
+            "frame": {
+                "x": 485,
+                "y": 1951,
+                "w": 254,
+                "h": 131
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 254,
+                "h": 131
+            },
+            "sourceSize": {
+                "w": 254,
+                "h": 131
+            }
+        },
+        {
+            "filename": "hat14_1_2.png",
+            "frame": {
+                "x": 783,
+                "y": 2393,
+                "w": 55,
+                "h": 48
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 55,
+                "h": 48
+            },
+            "sourceSize": {
+                "w": 55,
+                "h": 48
+            }
+        },
+        {
+            "filename": "hat14_2.png",
+            "frame": {
+                "x": 741,
+                "y": 1951,
+                "w": 254,
+                "h": 131
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 254,
+                "h": 131
+            },
+            "sourceSize": {
+                "w": 254,
+                "h": 131
+            }
+        },
+        {
+            "filename": "hat14_2_2.png",
+            "frame": {
+                "x": 667,
+                "y": 2393,
+                "w": 56,
+                "h": 49
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 56,
+                "h": 49
+            },
+            "sourceSize": {
+                "w": 56,
+                "h": 49
+            }
+        },
+        {
+            "filename": "hat14_3.png",
+            "frame": {
+                "x": 2,
+                "y": 1951,
+                "w": 254,
+                "h": 132
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 254,
+                "h": 132
+            },
+            "sourceSize": {
+                "w": 254,
+                "h": 132
+            }
+        },
+        {
+            "filename": "hat14_3_2.png",
+            "frame": {
+                "x": 725,
+                "y": 2393,
+                "w": 56,
+                "h": 49
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 56,
+                "h": 49
+            },
+            "sourceSize": {
+                "w": 56,
+                "h": 49
+            }
+        },
+        {
+            "filename": "hat1_1.png",
+            "frame": {
+                "x": 1112,
+                "y": 2313,
+                "w": 188,
+                "h": 74
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 188,
+                "h": 74
+            },
+            "sourceSize": {
+                "w": 188,
+                "h": 74
+            }
+        },
+        {
+            "filename": "hat1_2.png",
+            "frame": {
+                "x": 646,
+                "y": 2313,
+                "w": 189,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 189,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 189,
+                "h": 75
+            }
+        },
+        {
+            "filename": "hat1_3.png",
+            "frame": {
+                "x": 920,
+                "y": 2313,
+                "w": 190,
+                "h": 74
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 190,
+                "h": 74
+            },
+            "sourceSize": {
+                "w": 190,
+                "h": 74
+            }
+        },
+        {
+            "filename": "hat22_1.png",
+            "frame": {
+                "x": 1567,
+                "y": 1074,
+                "w": 260,
+                "h": 184
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 260,
+                "h": 184
+            },
+            "sourceSize": {
+                "w": 260,
+                "h": 184
+            }
+        },
+        {
+            "filename": "hat22_2.png",
+            "frame": {
+                "x": 1304,
+                "y": 1074,
+                "w": 261,
+                "h": 184
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 261,
+                "h": 184
+            },
+            "sourceSize": {
+                "w": 261,
+                "h": 184
+            }
+        },
+        {
+            "filename": "hat22_3.png",
+            "frame": {
+                "x": 2,
+                "y": 1264,
+                "w": 261,
+                "h": 183
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 261,
+                "h": 183
+            },
+            "sourceSize": {
+                "w": 261,
+                "h": 183
+            }
+        },
+        {
+            "filename": "hat23_1.png",
+            "frame": {
+                "x": 212,
+                "y": 1628,
+                "w": 210,
+                "h": 162
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 210,
+                "h": 162
+            },
+            "sourceSize": {
+                "w": 210,
+                "h": 162
+            }
+        },
+        {
+            "filename": "hat23_2.png",
+            "frame": {
+                "x": 1707,
+                "y": 1628,
+                "w": 208,
+                "h": 158
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 208,
+                "h": 158
+            },
+            "sourceSize": {
+                "w": 208,
+                "h": 158
+            }
+        },
+        {
+            "filename": "hat23_3.png",
+            "frame": {
+                "x": 1280,
+                "y": 1628,
+                "w": 209,
+                "h": 161
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 209,
+                "h": 161
+            },
+            "sourceSize": {
+                "w": 209,
+                "h": 161
+            }
+        },
+        {
+            "filename": "hat24_1.png",
+            "frame": {
+                "x": 1867,
+                "y": 1951,
+                "w": 161,
+                "h": 117
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 161,
+                "h": 117
+            },
+            "sourceSize": {
+                "w": 161,
+                "h": 117
+            }
+        },
+        {
+            "filename": "hat24_2.png",
+            "frame": {
+                "x": 2,
+                "y": 2085,
+                "w": 160,
+                "h": 117
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 160,
+                "h": 117
+            },
+            "sourceSize": {
+                "w": 160,
+                "h": 117
+            }
+        },
+        {
+            "filename": "hat24_3.png",
+            "frame": {
+                "x": 1706,
+                "y": 1951,
+                "w": 159,
+                "h": 119
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 159,
+                "h": 119
+            },
+            "sourceSize": {
+                "w": 159,
+                "h": 119
+            }
+        },
+        {
+            "filename": "hat25_1.png",
+            "frame": {
+                "x": 504,
+                "y": 2085,
+                "w": 180,
+                "h": 110
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 180,
+                "h": 110
+            },
+            "sourceSize": {
+                "w": 180,
+                "h": 110
+            }
+        },
+        {
+            "filename": "hat25_2.png",
+            "frame": {
+                "x": 1633,
+                "y": 2085,
+                "w": 181,
+                "h": 108
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 181,
+                "h": 108
+            },
+            "sourceSize": {
+                "w": 181,
+                "h": 108
+            }
+        },
+        {
+            "filename": "hat25_3.png",
+            "frame": {
+                "x": 321,
+                "y": 2085,
+                "w": 181,
+                "h": 110
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 181,
+                "h": 110
+            },
+            "sourceSize": {
+                "w": 181,
+                "h": 110
+            }
+        },
+        {
+            "filename": "hat26_1.png",
+            "frame": {
+                "x": 1426,
+                "y": 2085,
+                "w": 205,
+                "h": 108
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 205,
+                "h": 108
+            },
+            "sourceSize": {
+                "w": 205,
+                "h": 108
+            }
+        },
+        {
+            "filename": "hat26_2.png",
+            "frame": {
+                "x": 1218,
+                "y": 2085,
+                "w": 206,
+                "h": 108
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 108
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 108
+            }
+        },
+        {
+            "filename": "hat26_3.png",
+            "frame": {
+                "x": 2,
+                "y": 2204,
+                "w": 205,
+                "h": 107
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 205,
+                "h": 107
+            },
+            "sourceSize": {
+                "w": 205,
+                "h": 107
+            }
+        },
+        {
+            "filename": "hat27_1.png",
+            "frame": {
+                "x": 209,
+                "y": 2204,
+                "w": 221,
+                "h": 106
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 221,
+                "h": 106
+            },
+            "sourceSize": {
+                "w": 221,
+                "h": 106
+            }
+        },
+        {
+            "filename": "hat27_2.png",
+            "frame": {
+                "x": 1816,
+                "y": 2085,
+                "w": 221,
+                "h": 107
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 221,
+                "h": 107
+            },
+            "sourceSize": {
+                "w": 221,
+                "h": 107
+            }
+        },
+        {
+            "filename": "hat27_3.png",
+            "frame": {
+                "x": 998,
+                "y": 2085,
+                "w": 218,
+                "h": 108
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 218,
+                "h": 108
+            },
+            "sourceSize": {
+                "w": 218,
+                "h": 108
+            }
+        },
+        {
+            "filename": "hat2_1.png",
+            "frame": {
+                "x": 196,
+                "y": 2313,
+                "w": 193,
+                "h": 77
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 193,
+                "h": 77
+            },
+            "sourceSize": {
+                "w": 193,
+                "h": 77
+            }
+        },
+        {
+            "filename": "hat2_2.png",
+            "frame": {
+                "x": 1784,
+                "y": 2204,
+                "w": 194,
+                "h": 78
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 194,
+                "h": 78
+            },
+            "sourceSize": {
+                "w": 194,
+                "h": 78
+            }
+        },
+        {
+            "filename": "hat2_3.png",
+            "frame": {
+                "x": 2,
+                "y": 2313,
+                "w": 192,
+                "h": 78
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 192,
+                "h": 78
+            },
+            "sourceSize": {
+                "w": 192,
+                "h": 78
+            }
+        },
+        {
+            "filename": "hat3_1.png",
+            "frame": {
+                "x": 1233,
+                "y": 1951,
+                "w": 234,
+                "h": 121
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 234,
+                "h": 121
+            },
+            "sourceSize": {
+                "w": 234,
+                "h": 121
+            }
+        },
+        {
+            "filename": "hat3_2.png",
+            "frame": {
+                "x": 997,
+                "y": 1951,
+                "w": 234,
+                "h": 122
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 234,
+                "h": 122
+            },
+            "sourceSize": {
+                "w": 234,
+                "h": 122
+            }
+        },
+        {
+            "filename": "hat3_3.png",
+            "frame": {
+                "x": 1469,
+                "y": 1951,
+                "w": 235,
+                "h": 120
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 235,
+                "h": 120
+            },
+            "sourceSize": {
+                "w": 235,
+                "h": 120
+            }
+        },
+        {
+            "filename": "hat5_1.png",
+            "frame": {
+                "x": 1035,
+                "y": 2204,
+                "w": 163,
+                "h": 94
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 163,
+                "h": 94
+            },
+            "sourceSize": {
+                "w": 163,
+                "h": 94
+            }
+        },
+        {
+            "filename": "hat5_2.png",
+            "frame": {
+                "x": 1200,
+                "y": 2204,
+                "w": 166,
+                "h": 93
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 166,
+                "h": 93
+            },
+            "sourceSize": {
+                "w": 166,
+                "h": 93
+            }
+        },
+        {
+            "filename": "hat5_3.png",
+            "frame": {
+                "x": 869,
+                "y": 2204,
+                "w": 164,
+                "h": 94
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 164,
+                "h": 94
+            },
+            "sourceSize": {
+                "w": 164,
+                "h": 94
+            }
+        },
+        {
+            "filename": "hat6_1.png",
+            "frame": {
+                "x": 686,
+                "y": 2085,
+                "w": 154,
+                "h": 110
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 154,
+                "h": 110
+            },
+            "sourceSize": {
+                "w": 154,
+                "h": 110
+            }
+        },
+        {
+            "filename": "hat6_2.png",
+            "frame": {
+                "x": 164,
+                "y": 2085,
+                "w": 155,
+                "h": 111
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 155,
+                "h": 111
+            },
+            "sourceSize": {
+                "w": 155,
+                "h": 111
+            }
+        },
+        {
+            "filename": "hat6_3.png",
+            "frame": {
+                "x": 842,
+                "y": 2085,
+                "w": 154,
+                "h": 110
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 154,
+                "h": 110
+            },
+            "sourceSize": {
+                "w": 154,
+                "h": 110
+            }
+        },
+        {
+            "filename": "hat7_1.png",
+            "frame": {
+                "x": 1752,
+                "y": 1264,
+                "w": 204,
+                "h": 177
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 204,
+                "h": 177
+            },
+            "sourceSize": {
+                "w": 204,
+                "h": 177
+            }
+        },
+        {
+            "filename": "hat7_2.png",
+            "frame": {
+                "x": 2,
+                "y": 1449,
+                "w": 203,
+                "h": 177
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 203,
+                "h": 177
+            },
+            "sourceSize": {
+                "w": 203,
+                "h": 177
+            }
+        },
+        {
+            "filename": "hat7_3.png",
+            "frame": {
+                "x": 1545,
+                "y": 1264,
+                "w": 205,
+                "h": 178
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 205,
+                "h": 178
+            },
+            "sourceSize": {
+                "w": 205,
+                "h": 178
+            }
+        },
+        {
+            "filename": "hat8_1.png",
+            "frame": {
+                "x": 207,
+                "y": 1449,
+                "w": 188,
+                "h": 176
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 188,
+                "h": 176
+            },
+            "sourceSize": {
+                "w": 188,
+                "h": 176
+            }
+        },
+        {
+            "filename": "hat8_2.png",
+            "frame": {
+                "x": 397,
+                "y": 1449,
+                "w": 188,
+                "h": 175
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 188,
+                "h": 175
+            },
+            "sourceSize": {
+                "w": 188,
+                "h": 175
+            }
+        },
+        {
+            "filename": "hat8_3.png",
+            "frame": {
+                "x": 587,
+                "y": 1449,
+                "w": 187,
+                "h": 175
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 187,
+                "h": 175
+            },
+            "sourceSize": {
+                "w": 187,
+                "h": 175
+            }
+        },
+        {
+            "filename": "hat9_1.png",
+            "frame": {
+                "x": 924,
+                "y": 881,
+                "w": 306,
+                "h": 189
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 306,
+                "h": 189
+            },
+            "sourceSize": {
+                "w": 306,
+                "h": 189
+            }
+        },
+        {
+            "filename": "hat9_2.png",
+            "frame": {
+                "x": 1441,
+                "y": 881,
+                "w": 309,
+                "h": 188
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 309,
+                "h": 188
+            },
+            "sourceSize": {
+                "w": 309,
+                "h": 188
+            }
+        },
+        {
+            "filename": "hat9_3.png",
+            "frame": {
+                "x": 418,
+                "y": 881,
+                "w": 307,
+                "h": 190
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 307,
+                "h": 190
+            },
+            "sourceSize": {
+                "w": 307,
+                "h": 190
+            }
+        },
+        {
+            "filename": "Hat13_1.png",
+            "frame": {
+                "x": 295,
+                "y": 2,
+                "w": 293,
+                "h": 250
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 293,
+                "h": 250
+            },
+            "sourceSize": {
+                "w": 293,
+                "h": 250
+            }
+        },
+        {
+            "filename": "Hat13_2.png",
+            "frame": {
+                "x": 2,
+                "y": 2,
+                "w": 291,
+                "h": 252
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 291,
+                "h": 252
+            },
+            "sourceSize": {
+                "w": 291,
+                "h": 252
+            }
+        },
+        {
+            "filename": "Hat13_3.png",
+            "frame": {
+                "x": 590,
+                "y": 2,
+                "w": 292,
+                "h": 249
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 292,
+                "h": 249
+            },
+            "sourceSize": {
+                "w": 292,
+                "h": 249
+            }
+        },
+        {
+            "filename": "Hat15_2.png",
+            "frame": {
+                "x": 1624,
+                "y": 256,
+                "w": 307,
+                "h": 208
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 307,
+                "h": 208
+            },
+            "sourceSize": {
+                "w": 307,
+                "h": 208
+            }
+        },
+        {
+            "filename": "Hat15_3.png",
+            "frame": {
+                "x": 2,
+                "y": 473,
+                "w": 307,
+                "h": 208
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 307,
+                "h": 208
+            },
+            "sourceSize": {
+                "w": 307,
+                "h": 208
+            }
+        },
+        {
+            "filename": "OmNomEat2.png",
+            "frame": {
+                "x": 1103,
+                "y": 2,
+                "w": 218,
+                "h": 218
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 218,
+                "h": 218
+            },
+            "sourceSize": {
+                "w": 218,
+                "h": 218
+            }
+        },
+        {
+            "filename": "OmNomEat3.png",
+            "frame": {
+                "x": 2,
+                "y": 256,
+                "w": 222,
+                "h": 215
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 222,
+                "h": 215
+            },
+            "sourceSize": {
+                "w": 222,
+                "h": 215
+            }
+        },
+        {
+            "filename": "OmNomSad4.png",
+            "frame": {
+                "x": 704,
+                "y": 256,
+                "w": 206,
+                "h": 211
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 206,
+                "h": 211
+            },
+            "sourceSize": {
+                "w": 206,
+                "h": 211
+            }
+        },
+        {
+            "filename": "OmNomSad5.png",
+            "frame": {
+                "x": 311,
+                "y": 473,
+                "w": 209,
+                "h": 207
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 209,
+                "h": 207
+            },
+            "sourceSize": {
+                "w": 209,
+                "h": 207
+            }
+        },
+        {
+            "filename": "hat11_1.png",
+            "frame": {
+                "x": 1323,
+                "y": 2,
+                "w": 281,
+                "h": 216
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 281,
+                "h": 216
+            },
+            "sourceSize": {
+                "w": 281,
+                "h": 216
+            }
+        },
+        {
+            "filename": "hat11_2.png",
+            "frame": {
+                "x": 226,
+                "y": 256,
+                "w": 282,
+                "h": 214
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 282,
+                "h": 214
+            },
+            "sourceSize": {
+                "w": 282,
+                "h": 214
+            }
+        },
+        {
+            "filename": "hat11_3.png",
+            "frame": {
+                "x": 1606,
+                "y": 2,
+                "w": 280,
+                "h": 215
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 280,
+                "h": 215
+            },
+            "sourceSize": {
+                "w": 280,
+                "h": 215
+            }
+        },
+        {
+            "filename": "hat15_1.png",
+            "frame": {
+                "x": 1316,
+                "y": 256,
+                "w": 306,
+                "h": 209
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 306,
+                "h": 209
+            },
+            "sourceSize": {
+                "w": 306,
+                "h": 209
+            }
+        }
+    ],
+    "meta": {
+        "app": "https://www.codeandweb.com/texturepacker",
+        "version": "1.0",
+        "image": "char_animations_daily.png",
+        "format": "RGBA8888",
+        "size": {
+            "w": 2048,
+            "h": 2462
+        },
+        "scale": "1"
+    }
+}
