@@ -247,7 +247,35 @@ namespace CutTheRopeDX.GameMain
                 idleToSleepTrimFrames,
                 [.. slowTimelineIds],
                 startWithGreeting,
-                [.. uniqueSounds]);
+                [.. uniqueSounds],
+                ReadStringArray(entry, "atlases"),
+                ReadStringArray(entry, "layers"));
+        }
+
+        /// <summary>
+        /// Reads the non-blank string items of an array property, trimmed.
+        /// </summary>
+        /// <param name="element">JSON object that owns the property.</param>
+        /// <param name="propertyName">Property name to read.</param>
+        /// <returns>The strings, or <see langword="null"/> when the property is missing or not an array.</returns>
+        private static string[] ReadStringArray(JsonElement element, string propertyName)
+        {
+            if (!element.TryGetProperty(propertyName, out JsonElement array) || array.ValueKind != JsonValueKind.Array)
+            {
+                return null;
+            }
+
+            List<string> values = [];
+            foreach (JsonElement item in array.EnumerateArray())
+            {
+                string value = item.ValueKind == JsonValueKind.String ? item.GetString()?.Trim() : null;
+                if (!string.IsNullOrEmpty(value))
+                {
+                    values.Add(value);
+                }
+            }
+
+            return [.. values];
         }
 
         /// <summary>

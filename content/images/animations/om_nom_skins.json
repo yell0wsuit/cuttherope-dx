@@ -345,6 +345,7 @@
         "id": "OM_NOM_PREHISTORIC",
         "name": "Prehistoric",
         "animationXml": "om_nom_prehistoric.xml",
+        "atlases": ["char_animations_body_prehistoric"],
         "timelines": {
             "IdleLoop": 0,
             "IdleVariationOne": 2,
