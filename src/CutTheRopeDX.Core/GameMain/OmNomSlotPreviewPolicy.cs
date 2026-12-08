@@ -67,18 +67,6 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Whether a row is far enough outside the wanted range to give its preview back.
-        /// </summary>
-        /// <param name="row">Row to check.</param>
-        /// <param name="wanted">Rows that should hold a live preview.</param>
-        /// <param name="releaseDistance">Rows of slack kept beyond the wanted range so small scrolls do not churn.</param>
-        /// <returns><see langword="true"/> when the row's preview should be released.</returns>
-        public static bool ShouldRelease(int row, (int First, int Last) wanted, int releaseDistance = 2)
-        {
-            return row < wanted.First - releaseDistance || row > wanted.Last + releaseDistance;
-        }
-
-        /// <summary>
         /// Order in which to build the wanted rows: the selected row first when it is inside, then the rest from
         /// the middle of the range outwards (the upper row first on ties).
         /// </summary>

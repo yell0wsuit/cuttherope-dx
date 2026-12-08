@@ -14,8 +14,8 @@ using Xunit;
 namespace CutTheRopeDX.Tests
 {
     /// <summary>
-    /// Covers the Om Nom picker's preview window in the real menu: slots open as spinner shells, only rows near
-    /// the visible ones get a live preview, and rows far outside give theirs back. Logic only; how the spinner
+    /// Covers the Om Nom picker's preview window in the real menu: slots open as spinner shells, rows get a live
+    /// preview as they near the visible ones, and keep it once built. Logic only; how the spinner
     /// and previews look is checked by eye.
     /// </summary>
     public sealed class OmNomPickerPreviewWindowTests
@@ -36,8 +36,10 @@ namespace CutTheRopeDX.Tests
         }
 
         [Fact]
-        public void ScrollingToTheBottomMovesThePreviewsThere()
+        public void ScrollingToTheBottomBuildsThereAndKeepsTheTop()
         {
+            // The top skins are the heaviest to build, so a built preview stays rather than stalling the next
+            // scroll back over it.
             WithOmNomPicker(selected: 0, (window, slots) =>
             {
                 Tick(60);
@@ -45,8 +47,8 @@ namespace CutTheRopeDX.Tests
                 Tick(60);
 
                 Assert.True(HasPreview(slots[^1]));
-                Assert.False(HasPreview(slots[0]));
-                Assert.True(HasSpinner(slots[0]));
+                Assert.True(HasPreview(slots[0]));
+                Assert.False(HasSpinner(slots[0]));
             });
         }
 

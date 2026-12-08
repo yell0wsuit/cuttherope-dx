@@ -1086,28 +1086,9 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Gives a slot's previews back and shows its spinners again.
-        /// </summary>
-        /// <param name="slotData">Slot to release.</param>
-        private static void ReleaseOmNomSlotPreviews(SlotButtonData slotData)
-        {
-            if (ReferenceEquals(slotData.UpPreview, activePreviewObject))
-            {
-                activePreviewObject = null;
-                activePreviewBackend = null;
-            }
-
-            slotData.UpImage.RemoveChild(slotData.UpPreview);
-            slotData.DownImage.RemoveChild(slotData.DownPreview);
-            slotData.UpPreview = null;
-            slotData.DownPreview = null;
-            _ = slotData.UpImage.AddChild(slotData.UpSpinner);
-            _ = slotData.DownImage.AddChild(slotData.DownSpinner);
-        }
-
-        /// <summary>
-        /// Keeps live previews only on the rows near the visible part of the Om Nom grid: rows far outside it give
-        /// theirs back, and a few missing ones are built each tick, the selected row first.
+        /// Builds the missing previews on the rows near the visible part of the Om Nom grid, a few each tick, the
+        /// selected row first. A built preview is kept: the largest skins take tens of milliseconds to build, so
+        /// giving previews back would stall every scroll back over them.
         /// </summary>
         private static void UpdateOmNomPreviewWindow()
         {
@@ -1124,14 +1105,6 @@ namespace CutTheRopeDX.GameMain
                 currentContainer.height,
                 layout.RowHeight + layout.RowSpacing,
                 rowCount);
-
-            for (int i = 0; i < slotButtons.Count; i++)
-            {
-                if (slotButtons[i].UpPreview != null && OmNomSlotPreviewPolicy.ShouldRelease(i / columns, wanted))
-                {
-                    ReleaseOmNomSlotPreviews(slotButtons[i]);
-                }
-            }
 
             int selectedIndex = OmNomSkinRegistry.GetSelectedSkinIndex();
             int budget = OmNomWarmupSlotsPerTick;
