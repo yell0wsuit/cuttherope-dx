@@ -1585,6 +1585,21 @@ namespace CutTheRopeDX.GameMain
                     starsBadge.anchor = starsBadge.parentAnchor = 9;
                     _ = image.AddChild(starsBadge);
                 }
+                else
+                {
+                    Image starsBadge = Image.FromResource(Resources.Img.MenuLevelUi, earnedStarsForPackLevel == levelStars ? 11 : 10);
+                    starsBadge.DoRestoreCutTransparency();
+                    starsBadge.anchor = starsBadge.parentAnchor = 9;
+                    Text starsNumber = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
+                    starsNumber.SetString(earnedStarsForPackLevel.ToString(CultureInfo.InvariantCulture));
+                    starsNumber.scaleX = starsNumber.scaleY = 0.8f;
+                    starsNumber.anchor = starsNumber.parentAnchor = 9;
+                    starsNumber.width = (int)(starsNumber.width * 0.8f);
+                    starsNumber.x = starsBadge.x + starsBadge.width - starsNumber.width - 98;
+                    starsNumber.y += 136;
+                    _ = starsBadge.AddChild(starsNumber);
+                    _ = image.AddChild(starsBadge);
+                }
             }
             image.anchor = image.parentAnchor = 18;
             _ = touchBaseElement.AddChild(image);

@@ -79,6 +79,22 @@
             "trimmed": true,
             "spriteSourceSize": { "x": 454, "y": 577, "w": 837, "h": 791 },
             "sourceSize": { "w": 2560, "h": 1440 }
+        },
+        {
+            "filename": "menu_level_selection_frame_0006.png",
+            "frame": { "x": 584, "y": 1007, "w": 70, "h": 70 },
+            "rotated": false,
+            "trimmed": true,
+            "spriteSourceSize": { "x": 128, "y": 139, "w": 70, "h": 70 },
+            "sourceSize": { "w": 218, "h": 218 }
+        },
+        {
+            "filename": "menu_level_selection_frame_0007.png",
+            "frame": { "x": 658, "y": 1007, "w": 70, "h": 70 },
+            "rotated": false,
+            "trimmed": true,
+            "spriteSourceSize": { "x": 127, "y": 139, "w": 70, "h": 70 },
+            "sourceSize": { "w": 218, "h": 218 }
         }
     ],
     "meta": {
