@@ -249,14 +249,14 @@ namespace CutTheRopeDX.Tests
                 int original = scene.TimeTravelSpiralTarget;
                 Assert.True(original >= 0);
                 TargetContext target = scene.Targets[original];
-                Assert.False(target.targetObject.visible);
+                Assert.True(target.awayInTimeSpiral);
 
                 Step(scene, 0.7f);
                 Assert.NotNull(scene.TimeTravelSpiral);
-                Assert.False(target.targetObject.visible);
+                Assert.True(target.awayInTimeSpiral);
 
                 Step(scene, 0.7f);
-                Assert.True(target.targetObject.visible);
+                Assert.False(target.awayInTimeSpiral);
                 Assert.True(Runs(target, TargetAnimationState.LevelIntro));
             }, originalFlashOmNom: true, fromMenu: true);
 
@@ -287,13 +287,14 @@ namespace CutTheRopeDX.Tests
         }
 
         [Fact]
-        public void TheSceneDoesNotDrawOmNomWhileHisArrivalIsHidden()
+        public void TheSceneDoesNotDrawOmNomWhileHeIsAwayInTheSpiral()
         {
             WithTimeTravelGame(0, 0, (_, scene) =>
             {
                 TargetContext target = scene.Targets[scene.TimeTravelSpiralTarget];
+                Assert.True(target.awayInTimeSpiral);
                 GameObject original = target.targetObject;
-                CountingOmNom drawProbe = new() { visible = false };
+                CountingOmNom drawProbe = new();
                 target.targetObject = drawProbe;
                 IRenderBackend previousRender = PlatformServices.Render;
                 PlatformServices.Render = new RecordingRenderBackend();
@@ -301,7 +302,7 @@ namespace CutTheRopeDX.Tests
                 {
                     scene.Draw();
                     Assert.Equal(0, drawProbe.Draws);
-                    drawProbe.visible = true;
+                    target.awayInTimeSpiral = false;
                     scene.Draw();
                     Assert.Equal(1, drawProbe.Draws);
                 }
@@ -311,6 +312,45 @@ namespace CutTheRopeDX.Tests
                     PlatformServices.Render = previousRender;
                 }
             }, originalFlashOmNom: true, fromMenu: true);
+        }
+
+        [Fact]
+        public void OmNomStaysDrawnWhileHisCheerfulReactionHidesTheBaseSheet()
+        {
+            // A near-miss closes his mouth, which hands over to the cheerful reaction on a second
+            // sheet and clears the base sheet's visible flag. The scene must keep drawing him.
+            int previousSkin = Preferences.GetIntForKey("PREFS_SELECTED_OMNOM");
+            Preferences.SetIntForKey(0, "PREFS_SELECTED_OMNOM", false);
+            try
+            {
+                WithTimeTravelGame(0, 0, (controller, scene) =>
+                {
+                    TargetContext target = scene.Targets[0];
+                    CharAnimations omNom = Assert.IsType<CharAnimations>(target.targetObject);
+                    target.animation.Play(TargetAnimationState.MouthClosing);
+                    Step(omNom, 0.3f);
+                    Assert.False(omNom.visible);
+                    Assert.True(omNom.GetAnimation(Resources.Img.CharAnimations2).visible);
+
+                    CountingOmNom drawProbe = new();
+                    _ = omNom.AddChild(drawProbe);
+                    IRenderBackend previousRender = PlatformServices.Render;
+                    PlatformServices.Render = new RecordingRenderBackend();
+                    try
+                    {
+                        scene.Draw();
+                        Assert.Equal(1, drawProbe.Draws);
+                    }
+                    finally
+                    {
+                        PlatformServices.Render = previousRender;
+                    }
+                }, style: MenuStyle.Classic);
+            }
+            finally
+            {
+                Preferences.SetIntForKey(previousSkin, "PREFS_SELECTED_OMNOM", false);
+            }
         }
 
         [Theory]
@@ -326,13 +366,13 @@ namespace CutTheRopeDX.Tests
                 Assert.True(scene.TimeTravelSpiralTarget >= 0);
                 TargetContext target = scene.Targets[scene.TimeTravelSpiralTarget];
                 Assert.Equal(skinId, target.animation.SkinDefinition.Id);
-                Assert.False(target.targetObject.visible);
+                Assert.True(target.awayInTimeSpiral);
                 float[] initial = [.. tutorials.Select(timeline => timeline.time)];
                 Step(scene, 1.2f);
                 Assert.Equal(initial, tutorials.Select(timeline => timeline.time).ToArray());
                 Step(scene, 0.3f);
                 Assert.Equal(initial, tutorials.Select(timeline => timeline.time).ToArray());
-                Assert.True(target.targetObject.visible);
+                Assert.False(target.awayInTimeSpiral);
                 Assert.True(Runs(target, TargetAnimationState.LevelIntro));
                 float intro = ((FlashXmlTargetAnimationBackend)scene.Targets[scene.TimeTravelSpiralTarget].animation).GetPlaybackSeconds(TargetAnimationState.LevelIntro);
                 Step(scene, intro + 0.2f);

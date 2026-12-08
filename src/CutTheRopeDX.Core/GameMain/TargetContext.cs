@@ -26,5 +26,12 @@ namespace CutTheRopeDX.GameMain
 
         /// <summary>Gets the authoritative blink, idle, and chat cadence.</summary>
         public TargetIdleState Idle { get; } = new(blinkCountdown, idleCountdown);
+
+        /// <summary>
+        /// Whether Om Nom has yet to step out of the time spiral, and so is not drawn.
+        /// Kept apart from <see cref="BaseElement.visible"/>, which character animations clear on
+        /// the base sheet while a reaction plays from another sheet.
+        /// </summary>
+        public bool awayInTimeSpiral;
     }
 }
