@@ -67,13 +67,18 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Order in which to build the wanted rows: the selected row first when it is inside, then the rest from
-        /// the middle of the range outwards (the upper row first on ties).
+        /// Order in which to build the wanted rows: the selected row first when it is inside, then the visible rows
+        /// top to bottom, then the margin rows nearest first, those ahead in the scroll direction before those
+        /// behind.
         /// </summary>
         /// <param name="wanted">Rows that should hold a live preview.</param>
+        /// <param name="visible">Rows that intersect the visible band, inside <paramref name="wanted"/>.</param>
         /// <param name="selectedRow">Row of the selected skin, or any value outside the range.</param>
+        /// <param name="scrollDirection">Positive while scrolling down the grid, negative while scrolling up; zero
+        /// counts as down.</param>
         /// <returns>Each wanted row once.</returns>
-        public static IEnumerable<int> BuildOrder((int First, int Last) wanted, int selectedRow)
+        public static IEnumerable<int> BuildOrder((int First, int Last) wanted, (int First, int Last) visible,
+            int selectedRow, int scrollDirection)
         {
             bool selectedInside = selectedRow >= wanted.First && selectedRow <= wanted.Last;
             if (selectedInside)
@@ -81,24 +86,32 @@ namespace CutTheRopeDX.GameMain
                 yield return selectedRow;
             }
 
-            float center = (wanted.First + wanted.Last) / 2f;
             List<int> rows = [];
-            for (int row = wanted.First; row <= wanted.Last; row++)
+            for (int row = Math.Max(wanted.First, visible.First); row <= Math.Min(wanted.Last, visible.Last); row++)
+            {
+                rows.Add(row);
+            }
+
+            List<int> above = [];
+            for (int row = Math.Min(wanted.Last, visible.First - 1); row >= wanted.First; row--)
+            {
+                above.Add(row);
+            }
+
+            List<int> below = [];
+            for (int row = Math.Max(wanted.First, visible.Last + 1); row <= wanted.Last; row++)
+            {
+                below.Add(row);
+            }
+
+            rows.AddRange(scrollDirection < 0 ? above : below);
+            rows.AddRange(scrollDirection < 0 ? below : above);
+            foreach (int row in rows)
             {
                 if (!selectedInside || row != selectedRow)
                 {
-                    rows.Add(row);
+                    yield return row;
                 }
-            }
-
-            rows.Sort((a, b) =>
-            {
-                int byDistance = MathF.Abs(a - center).CompareTo(MathF.Abs(b - center));
-                return byDistance != 0 ? byDistance : a.CompareTo(b);
-            });
-            foreach (int row in rows)
-            {
-                yield return row;
             }
         }
     }

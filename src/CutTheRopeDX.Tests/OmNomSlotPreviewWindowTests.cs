@@ -44,17 +44,42 @@ namespace CutTheRopeDX.Tests
         }
 
         [Fact]
-        public void SelectedRowBuildsFirst()
+        public void VisibleRowsOnlyWithoutAMargin()
         {
-            Assert.Equal(9, OmNomSlotPreviewPolicy.BuildOrder((7, 10), 9).First());
+            Assert.Equal((0, 2), OmNomSlotPreviewPolicy.WantedRows(0, 900, 400, 11, margin: 0));
         }
 
         [Fact]
-        public void BuildOrderCoversTheWindowOnceFromTheCenterOut()
+        public void SelectedRowBuildsFirst()
         {
-            Assert.Equal([5, 4, 6, 3, 7], OmNomSlotPreviewPolicy.BuildOrder((3, 7), -1));
-            Assert.Equal([3, 5, 4, 6, 7], OmNomSlotPreviewPolicy.BuildOrder((3, 7), 3));
-            Assert.Equal([5, 4, 6, 3, 7], OmNomSlotPreviewPolicy.BuildOrder((3, 7), 9));
+            Assert.Equal(9, OmNomSlotPreviewPolicy.BuildOrder((7, 10), (8, 10), 9, scrollDirection: 0).First());
+            Assert.Equal([5, 4, 6, 7, 3], OmNomSlotPreviewPolicy.BuildOrder((3, 7), (4, 6), 5, scrollDirection: 1));
+        }
+
+        [Fact]
+        public void TopOfTheGridBuildsInReadingOrder()
+        {
+            Assert.Equal([0, 1, 2, 3], OmNomSlotPreviewPolicy.BuildOrder((0, 3), (0, 2), -1, scrollDirection: 0));
+        }
+
+        [Fact]
+        public void VisibleRowsBuildTopToBottomThenTheRowAhead()
+        {
+            Assert.Equal([4, 5, 6, 7, 3], OmNomSlotPreviewPolicy.BuildOrder((3, 7), (4, 6), -1, scrollDirection: 1));
+            Assert.Equal([4, 5, 6, 7, 3], OmNomSlotPreviewPolicy.BuildOrder((3, 7), (4, 6), 9, scrollDirection: 0));
+        }
+
+        [Fact]
+        public void ScrollingUpBuildsTheRowAboveFirst()
+        {
+            Assert.Equal([4, 5, 6, 3, 7], OmNomSlotPreviewPolicy.BuildOrder((3, 7), (4, 6), -1, scrollDirection: -1));
+        }
+
+        [Fact]
+        public void WiderMarginsBuildNearestFirst()
+        {
+            Assert.Equal([4, 5, 7, 8, 3, 2, 1],
+                OmNomSlotPreviewPolicy.BuildOrder((1, 8), (4, 6), 6, scrollDirection: 1).Skip(1));
         }
     }
 }

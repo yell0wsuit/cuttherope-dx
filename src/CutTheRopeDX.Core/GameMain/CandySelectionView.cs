@@ -29,6 +29,12 @@ namespace CutTheRopeDX.GameMain
         /// <summary>Number of Om Nom slots (shells while warming up, previews afterwards) built per tick.</summary>
         private const int OmNomWarmupSlotsPerTick = 1;
 
+        /// <summary>Om Nom grid scroll seen on the last preview-window update.</summary>
+        private static float omNomLastScrollY;
+
+        /// <summary>Direction the Om Nom grid last scrolled: positive down, negative up.</summary>
+        private static int omNomScrollDirection;
+
         /// <summary>Share of a slot's width the loading spinner takes.</summary>
         private const float OmNomSpinnerWidthShare = 1f / 3f;
 
@@ -1086,9 +1092,9 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
-        /// Builds the missing previews on the rows near the visible part of the Om Nom grid, a few each tick, the
-        /// selected row first. A built preview is kept: the largest skins take tens of milliseconds to build, so
-        /// giving previews back would stall every scroll back over them.
+        /// Builds the missing previews on the rows near the visible part of the Om Nom grid, a few each tick, in
+        /// <see cref="OmNomSlotPreviewPolicy.BuildOrder"/>'s order. A built preview is kept: the largest skins take
+        /// tens of milliseconds to build, so giving previews back would stall every scroll back over them.
         /// </summary>
         private static void UpdateOmNomPreviewWindow()
         {
@@ -1100,15 +1106,22 @@ namespace CutTheRopeDX.GameMain
             SkinSelectionLayout layout = CurrentLayout();
             int columns = Math.Max(1, layout.Columns);
             int rowCount = (slotButtons.Count + columns - 1) / columns;
+            float scrollY = currentContainer.GetScroll().Y;
+            float rowPitch = layout.RowHeight + layout.RowSpacing;
             (int First, int Last) wanted = OmNomSlotPreviewPolicy.WantedRows(
-                currentContainer.GetScroll().Y,
-                currentContainer.height,
-                layout.RowHeight + layout.RowSpacing,
-                rowCount);
+                scrollY, currentContainer.height, rowPitch, rowCount);
+            (int First, int Last) visible = OmNomSlotPreviewPolicy.WantedRows(
+                scrollY, currentContainer.height, rowPitch, rowCount, margin: 0);
+            if (scrollY != omNomLastScrollY)
+            {
+                omNomScrollDirection = Math.Sign(scrollY - omNomLastScrollY);
+                omNomLastScrollY = scrollY;
+            }
 
             int selectedIndex = OmNomSkinRegistry.GetSelectedSkinIndex();
             int budget = OmNomWarmupSlotsPerTick;
-            foreach (int row in OmNomSlotPreviewPolicy.BuildOrder(wanted, selectedIndex / columns))
+            foreach (int row in OmNomSlotPreviewPolicy.BuildOrder(
+                wanted, visible, selectedIndex / columns, omNomScrollDirection))
             {
                 for (int i = row * columns; i < Math.Min(slotButtons.Count, (row + 1) * columns); i++)
                 {

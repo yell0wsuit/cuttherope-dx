@@ -66,6 +66,19 @@ namespace CutTheRopeDX.Tests
         }
 
         [Fact]
+        public void OpeningFillsTheTopRowFirst()
+        {
+            // The saved pick sits at the bottom, off screen, so nothing jumps the queue.
+            WithOmNomPicker(selected: OmNomSkinRegistry.TotalSkinCount - 1, (window, slots) =>
+            {
+                Tick(1);
+
+                Assert.True(HasPreview(slots[0]));
+                Assert.Equal(1, slots.Count(HasPreview));
+            });
+        }
+
+        [Fact]
         public void SelectingAShellBuildsItAtOnce()
         {
             WithOmNomPicker(selected: 0, (window, slots) =>
