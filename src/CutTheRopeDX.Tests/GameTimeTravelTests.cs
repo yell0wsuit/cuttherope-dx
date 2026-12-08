@@ -333,7 +333,7 @@ namespace CutTheRopeDX.Tests
                     Assert.True(omNom.GetAnimation(Resources.Img.CharAnimations2).visible);
 
                     CountingOmNom drawProbe = new();
-                    omNom.AddChild(drawProbe);
+                    _ = omNom.AddChild(drawProbe);
                     IRenderBackend previousRender = PlatformServices.Render;
                     PlatformServices.Render = new RecordingRenderBackend();
                     try
