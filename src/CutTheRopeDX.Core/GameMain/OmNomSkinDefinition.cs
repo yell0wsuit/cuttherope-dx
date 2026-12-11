@@ -16,8 +16,14 @@ namespace CutTheRopeDX.GameMain
         int idleToSleepTrimFrames,
         int[] slowTimelineIds,
         bool startWithGreeting,
-        string[] uniqueSounds)
+        string[] uniqueSounds,
+        IReadOnlyList<string> atlases,
+        IReadOnlyList<string> layers,
+        string soundSet = null)
     {
+        /// <summary>Atlas used when a skin declares none.</summary>
+        public const string DefaultAtlas = "char_animations_smooth";
+
         /// <summary>Identifier for the skin.</summary>
         public string Id { get; } = id;
 
@@ -47,6 +53,21 @@ namespace CutTheRopeDX.GameMain
 
         /// <summary>Classic Om Nom sounds that this skin overrides or explicitly uses.</summary>
         public string[] UniqueSounds { get; } = uniqueSounds;
+
+        /// <summary>Atlases the skin's animation draws from; never empty.</summary>
+        public IReadOnlyList<string> Atlases { get; } = atlases is { Count: > 0 } ? atlases : [DefaultAtlas];
+
+        /// <summary>
+        /// Layer groups to build: images named <c>group/part</c> are built only when their group is listed.
+        /// <see langword="null"/> builds every image.
+        /// </summary>
+        public IReadOnlyList<string> Layers { get; } = layers;
+
+        /// <summary>
+        /// Prefix of the sound identifiers for the skin's own recordings, shared by skins that share a voice.
+        /// <see langword="null"/> uses <c>TT</c> plus the skin name.
+        /// </summary>
+        public string SoundSet { get; } = string.IsNullOrWhiteSpace(soundSet) ? null : soundSet.Trim();
 
         /// <summary>Gets the timeline ID for a given state, or -1 if unmapped.</summary>
         /// <param name="state">Animation state to resolve.</param>

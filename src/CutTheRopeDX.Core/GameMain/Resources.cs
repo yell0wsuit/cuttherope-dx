@@ -386,6 +386,7 @@ namespace CutTheRopeDX.GameMain
             public const string HatHalloween = "hat_halloween";
             public const string HatXmas = "hat_xmas";
             public const string CharAnimationsPrehistoric = "char_animations_body_prehistoric";
+            public const string CharAnimationsDaily = "char_animations_daily";
             public const string ObjGun = "obj_gun";
             public const string ObjSticker = "obj_sticker";
             public const string ObjPump = "obj_pump";
@@ -825,6 +826,16 @@ namespace CutTheRopeDX.GameMain
             public const string TTCyborgSleep03 = "Cyborg_sleep03";
             public const string TTSynchroIdle = "synchro_idle";
             public const string TTWingsBomb = "wings_bomb";
+
+            // Cut the Rope Daily's Om Nom, shared by every Daily skin.
+            public const string DailyChewing = "Daily_chewing";
+            public const string DailyGreeting = "Daily_greeting01";
+            public const string DailyGreeting02 = "Daily_greeting02";
+            public const string DailyGreeting03 = "Daily_greeting03";
+            public const string DailyGreeting04 = "Daily_greeting04";
+            public const string DailyMouthClose = "Daily_mouthClose";
+            public const string DailyMouthOpen = "Daily_mouthOpen";
+            public const string DailySad = "Daily_sad";
 
             // The professor voice.
             public const string VoiceFail01 = "voice_fail_01";
