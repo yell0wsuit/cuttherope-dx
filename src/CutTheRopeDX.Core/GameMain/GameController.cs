@@ -387,9 +387,9 @@ namespace CutTheRopeDX.GameMain
             {
                 SoundMgr.PlaySound(Resources.Snd.Win);
             }
-            ExperimentsVoice.LevelWon(result.StarsCollected);
             View view = GetView(0);
             GameScene gameScene = (GameScene)view.GetChild(0);
+            ExperimentsVoice.LevelWon(result.StarsCollected, gameScene.levelStars);
             BoxOpenClose boxOpenClose = (BoxOpenClose)view.GetChild(4);
             Image star1 = (Image)boxOpenClose.result.GetChildWithName("star1");
             Image star2 = (Image)boxOpenClose.result.GetChildWithName("star2");

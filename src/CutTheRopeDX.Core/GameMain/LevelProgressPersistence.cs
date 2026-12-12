@@ -23,7 +23,7 @@ namespace CutTheRopeDX.GameMain
         /// <param name="customLevelActive">Whether this process is running an externally supplied level.</param>
         /// <param name="newValue">Star count achieved in the completed level.</param>
         /// <param name="storedValue">Star count currently saved for the level.</param>
-        /// <param name="levelStars">Maximum stars you can collect in the level.</param>
+        /// <param name="levelStars">The maximum number of required stars for a perfect clear.</param>
         /// <returns><see langword="true"/> when the value should be persisted; otherwise <see langword="false"/>.</returns>
         public static bool ShouldPersistStars(bool customLevelActive, int newValue, int storedValue, int levelStars)
         {

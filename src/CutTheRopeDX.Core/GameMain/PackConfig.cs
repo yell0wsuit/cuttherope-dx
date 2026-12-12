@@ -54,7 +54,7 @@ namespace CutTheRopeDX.GameMain
     /// <param name="boxLabelText">Localization key for optional box label text.</param>
     /// <param name="packName">Localized box pack name.</param>
     /// <param name="ghostGrabColor">Optional ghost grab circle color override, or <see langword="null"/> to use the default.</param>
-    /// <param name="levelStars">Allowed stars to collect in each level.</param>
+    /// <param name="levelStars">The maximum number of required stars for a perfect clear.</param>
     internal sealed class PackDefinition(
         int unlockStars,
         int levelCount,
