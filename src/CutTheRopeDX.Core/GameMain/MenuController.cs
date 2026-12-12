@@ -1088,7 +1088,7 @@ namespace CutTheRopeDX.GameMain
             baseElement.SetName("boxContainer");
             baseElement.anchor = baseElement.parentAnchor = 12;
             _ = touchBaseElement.AddChild(baseElement);
-            int totalStars = Preferences.GetTotalStarsInBox(PackConfig.GetSaveSlot(n));
+            int totalStars = Preferences.GetTotalEarnedStarsInBox(PackConfig.GetSaveSlot(n));
             if (n > 0 && n < Preferences.GetPacksCount() && Preferences.GetUnlockedForPackLevel(n, 0) == UNLOCKEDSTATE.LOCKED && totalStars >= PackConfig.GetUnlockStars(n))
             {
                 Preferences.SetUnlockedForPackLevel(UNLOCKEDSTATE.JUSTUNLOCKED, n, 0);
@@ -1272,7 +1272,7 @@ namespace CutTheRopeDX.GameMain
             BaseElement baseElement = CreateBackgroundWithLogo(false, VIEW_PACK_SELECT);
             string totalStarsLabel = Application.GetString("TOTAL_STARS").ToString();
             totalStarsLabel = totalStarsLabel.Replace("%d", "");
-            HBox hBox = CreateTextWithStar(totalStarsLabel + Preferences.GetTotalStars().ToString(CultureInfo.InvariantCulture));
+            HBox hBox = CreateTextWithStar(totalStarsLabel + Preferences.GetTotalEarnedStars().ToString(CultureInfo.InvariantCulture));
             PlaceStarTotal(hBox);
             hBox.SetName("text");
             PackStripLayout strip = PackStrip();
@@ -1553,7 +1553,8 @@ namespace CutTheRopeDX.GameMain
                 return CreateTimeTravelLevelButton(l, p);
             }
             bool isLocked = Preferences.GetUnlockedForPackLevel(p, l) == UNLOCKEDSTATE.LOCKED;
-            int starsForPackLevel = Preferences.GetStarsForPackLevel(p, l);
+            int earnedStarsForPackLevel = Preferences.GetEarnedStarsForPackLevel(p, l);
+            int levelStars = PackConfig.GetLevelStars(p, l);
             TouchBaseElement touchBaseElement = new()
             {
                 bbc = MakeRectangle(5f, 0f, -10f, 0f),
@@ -1577,10 +1578,28 @@ namespace CutTheRopeDX.GameMain
                 text.anchor = text.parentAnchor = 18;
                 text.y -= 5f;
                 _ = image.AddChild(text);
-                Image starsBadge = Image.FromResource(Resources.Img.MenuLevelUi, 2 + starsForPackLevel);
-                starsBadge.DoRestoreCutTransparency();
-                starsBadge.anchor = starsBadge.parentAnchor = 9;
-                _ = image.AddChild(starsBadge);
+                if (levelStars < 4)
+                {
+                    Image starsBadge = Image.FromResource(Resources.Img.MenuLevelUi, 2 + earnedStarsForPackLevel);
+                    starsBadge.DoRestoreCutTransparency();
+                    starsBadge.anchor = starsBadge.parentAnchor = 9;
+                    _ = image.AddChild(starsBadge);
+                }
+                else
+                {
+                    Image starsBadge = Image.FromResource(Resources.Img.MenuLevelUi, earnedStarsForPackLevel == levelStars ? 11 : 10);
+                    starsBadge.DoRestoreCutTransparency();
+                    starsBadge.anchor = starsBadge.parentAnchor = 9;
+                    Text starsNumber = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
+                    starsNumber.SetString(earnedStarsForPackLevel.ToString(CultureInfo.InvariantCulture));
+                    starsNumber.scaleX = starsNumber.scaleY = 0.8f;
+                    starsNumber.anchor = starsNumber.parentAnchor = 9;
+                    starsNumber.width = (int)(starsNumber.width * 0.8f);
+                    starsNumber.x = starsBadge.x + starsBadge.width - starsNumber.width - 98;
+                    starsNumber.y += 136;
+                    _ = starsBadge.AddChild(starsNumber);
+                    _ = image.AddChild(starsBadge);
+                }
             }
             image.anchor = image.parentAnchor = 18;
             _ = touchBaseElement.AddChild(image);
@@ -1669,7 +1688,7 @@ namespace CutTheRopeDX.GameMain
                 _ = menuView.AddChild(shadowImage);
             }
             levelsShadow = MenuTheme.IsTimeTravel ? null : shadowImage;
-            string packStars = Preferences.GetTotalStarsInPack(pack).ToString(CultureInfo.InvariantCulture) + "/" + (Preferences.GetLevelsInPackCount(pack) * 3).ToString(CultureInfo.InvariantCulture);
+            string packStars = Preferences.GetTotalEarnedStars().ToString(CultureInfo.InvariantCulture) + "/" + Preferences.GetTotalStarsInSinglePack(pack).ToString(CultureInfo.InvariantCulture);
             HBox hBox = MenuTheme.IsExperiments
                 ? CreateExperimentsTextWithStar(packStars)
                 : MenuTheme.IsTimeTravel ? CreateTimeTravelTextWithStar(packStars) : CreateTextWithStar(packStars);

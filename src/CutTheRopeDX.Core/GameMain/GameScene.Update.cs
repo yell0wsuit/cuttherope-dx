@@ -600,7 +600,16 @@ namespace CutTheRopeDX.GameMain
                         starsCollected++;
                         // Update RPC with new star count
                         PlatformServices.RichPresence?.SetLevelPresence(root.Pack, root.Level, starsCollected, false, levelName);
-                        if (starsCollected <= hudStar.Length)
+                        if (levelStars > levelStarsClassicHudMax)
+                        {
+                            if (hudStar != null && starsCollected == levelStars)
+                            {
+                                hudStar[0].PlayTimeline(0);
+                                FillTimeTravelHudStar(0);
+                            }
+                            starsLabel?.SetString($"{starsCollected}/{levelStars}");
+                        }
+                        else if (hudStar != null && starsCollected <= hudStar.Length)
                         {
                             hudStar[starsCollected - 1].PlayTimeline(0);
                             FillTimeTravelHudStar(starsCollected - 1);
@@ -616,11 +625,11 @@ namespace CutTheRopeDX.GameMain
                         _ = aniPool.AddChild(starDisappear);
                         conveyors.Remove(star);
                         _ = stars.Remove(star);
-                        SoundMgr.PlaySound(starsCollected switch
+                        SoundMgr.PlaySound((starsCollected % 3) switch
                         {
+                            0 => Resources.Snd.Star3,
                             1 => Resources.Snd.Star1,
                             2 => Resources.Snd.Star2,
-                            3 => Resources.Snd.Star3,
                             _ => Resources.Snd.Star1
                         });
                         for (int ti = 0; ti < targets.Count; ti++)

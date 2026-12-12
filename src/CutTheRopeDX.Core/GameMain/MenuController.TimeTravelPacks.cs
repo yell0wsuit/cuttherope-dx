@@ -304,7 +304,7 @@ namespace CutTheRopeDX.GameMain
             scene.Layout(screen);
 
             HBox starTotal = CreateTimeTravelTextWithStar(
-                Preferences.GetTotalStars().ToString(CultureInfo.InvariantCulture) + "/" + TimeTravelMaxStars().ToString(CultureInfo.InvariantCulture));
+                Preferences.GetTotalEarnedStars().ToString(CultureInfo.InvariantCulture) + "/" + TimeTravelMaxStars().ToString(CultureInfo.InvariantCulture));
             starTotal.SetName("text");
             starTotal.anchor = starTotal.parentAnchor = 12;
             PlaceStarTotal(starTotal);
@@ -462,7 +462,7 @@ namespace CutTheRopeDX.GameMain
         /// <returns>The page.</returns>
         private static TimeTravelPackPage CreateTimeTravelPackPage(int n)
         {
-            int stars = Preferences.GetTotalStarsInBox(PackConfig.GetSaveSlot(n));
+            int stars = Preferences.GetTotalEarnedStarsInBox(PackConfig.GetSaveSlot(n));
             int needed = PackConfig.GetUnlockStars(n);
             if (n > 0 && Preferences.GetUnlockedForPackLevel(n, 0) == UNLOCKEDSTATE.LOCKED && stars >= needed)
             {
@@ -954,7 +954,7 @@ namespace CutTheRopeDX.GameMain
             int total = 0;
             for (int i = 0; i < Preferences.GetPacksCount(); i++)
             {
-                total += Preferences.GetLevelsInPackCount(i) * 3;
+                total += Preferences.GetTotalStarsInSinglePack(i);
             }
             return total;
         }
@@ -1022,15 +1022,37 @@ namespace CutTheRopeDX.GameMain
             if (!locked)
             {
                 Rectangle plateBox = TimeTravelArt.LevelMarkers.Plate;
-                Rectangle starsBox = TimeTravelArt.LevelMarkers.Stars;
                 Rectangle numberBox = TimeTravelArt.LevelMarkers.Number;
                 float c = TimeTravelArt.CanvasToAsset;
-                int stars = Math.Clamp(Preferences.GetStarsForPackLevel(p, l), 0, 3);
-                Image starStrip = Image.FromResource(sheet, TimeTravelArt.LevelStars + stars);
-                starStrip.anchor = starStrip.parentAnchor = 9;
-                starStrip.x = (starsBox.x - plateBox.x) * c;
-                starStrip.y = (starsBox.y - plateBox.y) * c;
-                _ = plate.AddChild(starStrip);
+                int levelStars = PackConfig.GetLevelStars(p, l);
+                if (levelStars < 4)
+                {
+                    Rectangle starsBox = TimeTravelArt.LevelMarkers.Stars;
+                    int stars = Math.Clamp(Preferences.GetEarnedStarsForPackLevel(p, l), 0, 3);
+                    Image starStrip = Image.FromResource(sheet, TimeTravelArt.LevelStars + stars);
+                    starStrip.anchor = starStrip.parentAnchor = 9;
+                    starStrip.x = (starsBox.x - plateBox.x) * c;
+                    starStrip.y = (starsBox.y - plateBox.y) * c;
+                    _ = plate.AddChild(starStrip);
+                }
+                else
+                {
+                    Rectangle starsBox = TimeTravelArt.LevelMarkers.Star;
+                    int stars = Preferences.GetEarnedStarsForPackLevel(p, l);
+                    Image starGraphic = Image.FromResource(sheet, TimeTravelArt.SingleLevelStar + (stars == levelStars ? 1 : 0));
+                    starGraphic.anchor = starGraphic.parentAnchor = 9;
+                    starGraphic.x = (starsBox.x - plateBox.x) * c;
+                    starGraphic.y = (starsBox.y - plateBox.y) * c;
+                    Text starsNumber = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
+                    starsNumber.SetString(stars.ToString(CultureInfo.InvariantCulture));
+                    starsNumber.scaleX = starsNumber.scaleY = c;
+                    starsNumber.anchor = starsNumber.parentAnchor = 18;
+                    starsNumber.width = (int)(starsNumber.width * c);
+                    starsNumber.x -= (starsNumber.width / 2f) + (starGraphic.width / 2f) + 7;
+                    starsNumber.y += 8;
+                    _ = starGraphic.AddChild(starsNumber);
+                    _ = plate.AddChild(starGraphic);
+                }
                 Text number = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
                 number.SetString((l + 1).ToString(CultureInfo.InvariantCulture));
                 number.anchor = 18;

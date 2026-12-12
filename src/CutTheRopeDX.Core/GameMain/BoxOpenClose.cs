@@ -332,6 +332,19 @@ namespace CutTheRopeDX.GameMain
             star3.SetName("star3");
             Image.SetElementPositionWithQuadOffset(star3, Resources.Img.MenuResults, 2);
             AddPanelPiece(star3);
+            Image starExpanded = Image.FromResource(Resources.Img.MenuResults, 13);
+            starExpanded.anchor = 18;
+            starExpanded.SetName("starExpanded");
+            Image.SetElementPositionWithQuadOffset(starExpanded, Resources.Img.MenuResults, 1);
+            AddPanelPiece(starExpanded);
+            Text starText = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
+            starText.anchor = 17;
+            starText.x = starExpanded.x;
+            starText.y = starExpanded.y + 8;
+            starText.sizeScale = 2.5f;
+            starText.SetString("0/0");
+            starText.SetName("starText");
+            AddPanelPiece(starText);
             Text passText = new Text().InitWithFont(Application.GetFont(Resources.Fnt.BigFont));
             passText.SetString(Application.GetString("LEVEL_CLEARED1"));
             Image.SetElementPositionWithQuadOffset(passText, Resources.Img.MenuResults, 3);
@@ -481,7 +494,9 @@ namespace CutTheRopeDX.GameMain
         /// Starts the closing transition for a won level and prepares the result panel countdown.
         /// </summary>
         /// <param name="levelResult">The immutable result that drives the presentation.</param>
-        public void LevelWon(LevelResult levelResult)
+        /// <param name="levelStars">The maximum number of required stars for a perfect clear.</param>
+        /// <param name="levelStarsClassicHudMax">The maximum amount of stars the classic HUD should be used for.</param>
+        public void LevelWon(LevelResult levelResult, int levelStars, int levelStarsClassicHudMax)
         {
             ActiveResult = levelResult;
             boxAnim = 2;
@@ -490,7 +505,7 @@ namespace CutTheRopeDX.GameMain
             if (TimeTravelResult != null)
             {
                 // The blind shuts over the level in place of the box.
-                TimeTravelResult.Show(levelResult, shouldShowImprovedResult);
+                TimeTravelResult.Show(levelResult, shouldShowImprovedResult, levelStars, levelStarsClassicHudMax);
                 return;
             }
             ShowCloseAnim();

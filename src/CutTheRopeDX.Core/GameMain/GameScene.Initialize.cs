@@ -1,4 +1,5 @@
 using CutTheRopeDX.Framework;
+using CutTheRopeDX.Framework.Core;
 using CutTheRopeDX.Framework.Helpers;
 using CutTheRopeDX.Framework.Media;
 using CutTheRopeDX.Framework.Physics;
@@ -15,6 +16,8 @@ namespace CutTheRopeDX.GameMain
         /// </summary>
         private void InitializeGameState()
         {
+            RootController root = Application.SharedRootController();
+            levelStars = PackConfig.GetLevelStars(root.Pack, root.Level);
             SoundMgr.EnableLoopedSounds(true);
             aniPool.RemoveAllChilds();
             particlesAniPool.RemoveAllChilds();
@@ -100,7 +103,7 @@ namespace CutTheRopeDX.GameMain
         private (GameObject candy, GameObject candyMain, GameObject candyTop, Animation candyBlink, Animation candyBubble, CandyInGhostBubbleAnimation candyGhostBubble) CreateCandyVisual()
         {
             // Get selected candy skin from preferences (0-50 for candy_01 to candy_51)
-            int selectedCandySkin = Framework.Core.Preferences.GetIntForKey("PREFS_SELECTED_CANDY");
+            int selectedCandySkin = Preferences.GetIntForKey("PREFS_SELECTED_CANDY");
             string candyResource = CandySkinHelper.GetCandyResource(selectedCandySkin);
 
             // Initialize main candy
@@ -214,7 +217,7 @@ namespace CutTheRopeDX.GameMain
             point.pos.Y = y;
             point.prevPos = point.pos;
 
-            int selectedCandySkin = Framework.Core.Preferences.GetIntForKey("PREFS_SELECTED_CANDY");
+            int selectedCandySkin = Preferences.GetIntForKey("PREFS_SELECTED_CANDY");
             string candyResource = CandySkinHelper.GetCandyResource(selectedCandySkin);
             GameObject visual = Image.InitializeFromResource(new GameObject(),
                 candyResource,
@@ -301,15 +304,78 @@ namespace CutTheRopeDX.GameMain
         /// </summary>
         private void InitializeHUDStars()
         {
-            for (int i = 0; i < 3; i++)
+            float hudScale = ContentScale;
+            bool useExpandedStarHud = false;
+            if (hudStar != null)
             {
-                Timeline currentTimeline = hudStar[i].GetCurrentTimeline();
-                currentTimeline?.StopTimeline();
-                const int HudUiStarFirstQuad = 1;
-                hudStar[i].SetDrawQuad(HudUiStarFirstQuad);
+                for (int i = 0; i < hudStar.Length; i++)
+                {
+                    RemoveChild(hudStar[i]);
+                }
             }
-            ResetTimeTravelHudStars();
+            if (TimeTravelHudStars != null)
+            {
+                for (int i = 0; i < TimeTravelHudStars.Length; i++)
+                {
+                    if (TimeTravelHudStars[i] != null)
+                    {
+                        RemoveChild(TimeTravelHudStars[i].Root);
+                    }
+                }
+            }
+            if (levelStars > levelStarsClassicHudMax)
+            {
+                useExpandedStarHud = true;
+            }
+
+            hudStar = new Animation[useExpandedStarHud ? 1 : levelStars];
+            for (int i = 0; i < (useExpandedStarHud ? 1 : levelStars); i++)
+            {
+                const int HudUiStarFirstQuad = 1;
+                const int HudUiStarLastQuad = 11;
+                hudStar[i] = Image.InitializeFromResource(new Animation(), Resources.Img.HudUi);
+                hudStar[i].SetDrawQuad(useExpandedStarHud ? HudUiStarLastQuad : HudUiStarFirstQuad);
+                if (!useExpandedStarHud)
+                {
+                    _ = hudStar[i].AddAnimationDelayLoopFirstLast(0.05f, Timeline.LoopType.TIMELINE_NO_LOOP, HudUiStarFirstQuad, HudUiStarLastQuad);
+                    hudStar[i].SetPauseAtIndexforAnimation(10, 0);
+                }
+                hudStarSlotWidth = hudStar[i].width;
+                hudStarSlotHeight = hudStar[i].height;
+                hudStar[i].anchor = 18;
+                hudStar[i].x = ((hudStarSlotWidth * i) + (hudStarSlotWidth / 2)) * hudScale;
+                hudStar[i].y = hudStarSlotHeight / 2f * hudScale;
+                hudStar[i].scaleX = hudStar[i].scaleY = hudScale;
+                _ = AddChild(hudStar[i]);
+            }
+
+            if (MenuTheme.IsTimeTravel)
+            {
+                CreateTimeTravelHudStars(useExpandedStarHud);
+                foreach (Animation star in hudStar)
+                {
+                    star.visible = false;
+                }
+            }
         }
 
+        /// <summary>
+        /// Initializes HUD stars label
+        /// </summary>
+        private void InitializeStarsLabel()
+        {
+            if (starsLabel != null)
+            {
+                starsLabel = null;
+            }
+
+            if (levelStars > levelStarsClassicHudMax)
+            {
+                starsLabel = Text.CreateWithFontandString(Resources.Fnt.BigFont, $"0/{levelStars}");
+                starsLabel.anchor = 9;
+                SetStarsLabelPositionAndScale();
+                _ = staticAniPool.AddChild(starsLabel);
+            }
+        }
     }
 }

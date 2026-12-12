@@ -54,6 +54,7 @@ namespace CutTheRopeDX.GameMain
     /// <param name="boxLabelText">Localization key for optional box label text.</param>
     /// <param name="packName">Localized box pack name.</param>
     /// <param name="ghostGrabColor">Optional ghost grab circle color override, or <see langword="null"/> to use the default.</param>
+    /// <param name="levelStars">The maximum number of required stars for a perfect clear.</param>
     internal sealed class PackDefinition(
         int unlockStars,
         int levelCount,
@@ -76,7 +77,8 @@ namespace CutTheRopeDX.GameMain
         Vector? earthBgPosition,
         string boxLabelText,
         string packName,
-        RGBAColor? ghostGrabColor
+        RGBAColor? ghostGrabColor,
+        int[] levelStars
     )
     {
         /// <summary>Number of stars required to unlock this pack.</summary>
@@ -153,6 +155,8 @@ namespace CutTheRopeDX.GameMain
 
         /// <summary>Optional ghost grab circle color override, or <see langword="null"/> to use the default.</summary>
         public RGBAColor? GhostGrabColor { get; } = ghostGrabColor;
+
+        public int[] LevelStars { get; } = levelStars;
     }
 
     /// <summary>
@@ -514,6 +518,17 @@ namespace CutTheRopeDX.GameMain
         }
 
         /// <summary>
+        /// Gets the amount of stars that can be collected in a specific level.
+        /// </summary>
+        /// <param name="pack">Target pack index.</param>
+        /// <param name="level">Target level index.</param>
+        /// <returns>The amount of stars.</returns>
+        public static int GetLevelStars(int pack, int level)
+        {
+            return pack >= 0 && pack < packs.Count ? packs[pack].LevelStars[level] : 3;
+        }
+
+        /// <summary>
         /// Loads pack list entries from the master configuration file.
         /// </summary>
         /// <returns>The configured pack list entries, or a single default entry when no master list exists.</returns>
@@ -674,6 +689,14 @@ namespace CutTheRopeDX.GameMain
 
             RGBAColor? ghostGrabColor = ParseNullableColorProperty(packElement, "ghostGrabColor");
 
+            int[] levelStars = new int[levelCount];
+            int levelStarsDefault = ParseIntProperty(packElement, "levelStars", 3, fileName);
+
+            for (int i = 0; i < levelStars.Length; i++)
+            {
+                levelStars[i] = ParseIntProperty(packElement, "level" + (i + 1) + "Stars", levelStarsDefault, fileName);
+            }
+
             return new PackDefinition(
                 unlockStars,
                 levelCount,
@@ -696,7 +719,8 @@ namespace CutTheRopeDX.GameMain
                 earthBgPosition,
                 boxLabelText,
                 packName,
-                ghostGrabColor
+                ghostGrabColor,
+                levelStars
                 )
             {
                 TimeTravelSittingPlatform = ParseIntProperty(packElement, "ttSittingPlatform", -1, fileName),

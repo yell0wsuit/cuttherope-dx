@@ -35,7 +35,7 @@ namespace CutTheRopeDX.Tests
         {
             BoxOpenClose box = CreateBox();
 
-            box.LevelWon(FractionalResult);
+            box.LevelWon(FractionalResult, 3, 5);
             box.Update(0f);
 
             Assert.Equal(FractionalResult, box.ActiveResult);
@@ -47,7 +47,7 @@ namespace CutTheRopeDX.Tests
         public void TimeCountdownUsesElapsedTimeAndPreciseTimeBonus()
         {
             BoxOpenClose box = CreateBox();
-            box.LevelWon(FractionalResult);
+            box.LevelWon(FractionalResult, 3, 5);
             AdvanceToTimeCountdown(box);
 
             box.Update(0.5f);
@@ -60,7 +60,7 @@ namespace CutTheRopeDX.Tests
         public void CompletedCountdownUsesExactFinalScore()
         {
             BoxOpenClose box = CreateBox();
-            box.LevelWon(FractionalResult);
+            box.LevelWon(FractionalResult, 3, 5);
             AdvanceToTimeCountdown(box);
 
             box.Update(1f);

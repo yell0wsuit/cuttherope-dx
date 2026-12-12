@@ -343,7 +343,7 @@ namespace CutTheRopeDX.GameMain
                 Scorer.PostAchievementName(nameArray[pack]);
             }
             CheckForBoxPerfect(box, pack);
-            int totalStars = Preferences.GetTotalStars();
+            int totalStars = Preferences.GetTotalEarnedStars();
             if (totalStars is >= 50 and < 150)
             {
                 Scorer.PostAchievementName("677900534", "\"Bronze Scissors\"");
@@ -387,21 +387,42 @@ namespace CutTheRopeDX.GameMain
             {
                 SoundMgr.PlaySound(Resources.Snd.Win);
             }
-            ExperimentsVoice.LevelWon(result.StarsCollected);
             View view = GetView(0);
             GameScene gameScene = (GameScene)view.GetChild(0);
+            ExperimentsVoice.LevelWon(result.StarsCollected, gameScene.levelStars);
             BoxOpenClose boxOpenClose = (BoxOpenClose)view.GetChild(4);
             Image star1 = (Image)boxOpenClose.result.GetChildWithName("star1");
             Image star2 = (Image)boxOpenClose.result.GetChildWithName("star2");
             Image star3 = (Image)boxOpenClose.result.GetChildWithName("star3");
-            star1.SetDrawQuad(result.StarsCollected > 0 ? 13 : 14);
-            star2.SetDrawQuad(result.StarsCollected > 1 ? 13 : 14);
-            star3.SetDrawQuad(result.StarsCollected > 2 ? 13 : 14);
+            Image starExpanded = (Image)boxOpenClose.result.GetChildWithName("starExpanded");
+            Text starText = (Text)boxOpenClose.result.GetChildWithName("starText");
+            if (gameScene.levelStars > gameScene.levelStarsClassicHudMax)
+            {
+                star1.visible = false;
+                star2.visible = false;
+                star3.visible = false;
+                starExpanded.visible = true;
+                starText.visible = true;
+                starText.SetString($"{result.StarsCollected}/{gameScene.levelStars}");
+                starExpanded.x = star2.x - ((13 + starText.width) / 2);
+                starText.x = starExpanded.x + 8 + (starExpanded.width / 2);
+            }
+            else
+            {
+                star1.visible = true;
+                star2.visible = true;
+                star3.visible = true;
+                starExpanded.visible = false;
+                starText.visible = false;
+                star1.SetDrawQuad(result.StarsCollected > 0 ? 13 : 14);
+                star2.SetDrawQuad(result.StarsCollected > 1 ? 13 : 14);
+                star3.SetDrawQuad(result.StarsCollected > 2 ? 13 : 14);
+            }
             string clearText = result.StarsCollected switch
             {
-                1 => "LEVEL_CLEARED2",
-                2 => "LEVEL_CLEARED3",
-                3 => "LEVEL_CLEARED4",
+                int s when s >= gameScene.levelStars => "LEVEL_CLEARED4",
+                int s when s >= gameScene.levelStars * (2f / 3) => "LEVEL_CLEARED3",
+                int s when s >= gameScene.levelStars / 3 => "LEVEL_CLEARED2",
                 _ => "LEVEL_CLEARED1"
             };
             ((Text)boxOpenClose.result.GetChildWithName("passText")).SetString(Application.GetString(clearText));
@@ -410,9 +431,9 @@ namespace CutTheRopeDX.GameMain
             int pack = root.Pack;
             int level = root.Level;
             int scoreForPackLevel = Preferences.GetScoreForPackLevel(box, pack, level);
-            int starsForPackLevel = Preferences.GetStarsForPackLevel(box, pack, level);
+            int starsForPackLevel = Preferences.GetEarnedStarsForPackLevel(box, pack, level);
             boxOpenClose.shouldShowImprovedResult = false;
-            if (LevelProgressPersistence.ShouldPersist(CustomLevelSession.IsActive, result.FinalScore, scoreForPackLevel))
+            if (LevelProgressPersistence.ShouldPersistScore(CustomLevelSession.IsActive, result.FinalScore, scoreForPackLevel))
             {
                 Preferences.SetScoreForPackLevel(box, result.FinalScore, pack, level);
                 if (scoreForPackLevel > 0)
@@ -420,10 +441,10 @@ namespace CutTheRopeDX.GameMain
                     boxOpenClose.shouldShowImprovedResult = true;
                 }
             }
-            if (LevelProgressPersistence.ShouldPersist(CustomLevelSession.IsActive, result.StarsCollected, starsForPackLevel))
+            if (LevelProgressPersistence.ShouldPersistStars(CustomLevelSession.IsActive, result.StarsCollected, starsForPackLevel, gameScene.levelStars))
             {
-                Preferences.SetStarsForPackLevel(box, result.StarsCollected, pack, level);
-                if (starsForPackLevel > 0)
+                Preferences.SetEarnedStarsForPackLevel(box, result.StarsCollected > gameScene.levelStars ? gameScene.levelStars : result.StarsCollected, pack, level);
+                if (starsForPackLevel > 0 && starsForPackLevel != gameScene.levelStars)
                 {
                     boxOpenClose.shouldShowImprovedResult = true;
                 }
@@ -444,7 +465,7 @@ namespace CutTheRopeDX.GameMain
                     gameScene,
                     0.5f);
             };
-            boxOpenClose.LevelWon(result);
+            boxOpenClose.LevelWon(result, gameScene.levelStars, gameScene.levelStarsClassicHudMax);
 
             // Update RPC to show win state with stars and score
             LevelResultRpcPayload rpcPayload = LevelResultRpcPayload.From(result);

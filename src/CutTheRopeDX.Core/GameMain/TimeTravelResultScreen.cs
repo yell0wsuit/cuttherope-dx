@@ -85,6 +85,15 @@ namespace CutTheRopeDX.GameMain
         private int countState;
         private float countDelay;
 
+        /// <summary>
+        /// Decides whether to use the expanded star HUD.
+        /// </summary>
+        private bool useExpandedStarHud;
+        /// <summary>
+        /// The amount of collectible stars in a level.
+        /// </summary>
+        private int levelStars;
+
         /// <summary>Initializes a new instance of the <see cref="TimeTravelResultScreen"/> class.</summary>
         /// <param name="buttons">Delegate that receives the buttons' presses.</param>
         public TimeTravelResultScreen(IButtonDelegation buttons)
@@ -146,16 +155,19 @@ namespace CutTheRopeDX.GameMain
         internal Text CountTitle { get; }
 
         /// <summary>Gets whether the count has finished, for tests.</summary>
-        internal bool CountFinished => counting && countState == 10;
+        internal bool CountFinished => counting && countState == 12;
 
         /// <summary>Shows the result of a level that was just won.</summary>
         /// <param name="levelResult">The level's result.</param>
         /// <param name="improvedResult">Whether it beat the level's best.</param>
-        public void Show(LevelResult levelResult, bool improvedResult)
+        /// <param name="levelStars">The amount of collectible stars in a level.</param>
+        /// <param name="levelStarsClassicHudMax">The maximum amount of stars the classic HUD should be used for.</param>
+        public void Show(LevelResult levelResult, bool improvedResult, int levelStars, int levelStarsClassicHudMax)
         {
             result = levelResult;
             shown = true;
             improved = improvedResult;
+            this.levelStars = levelStars;
             completedPack = Application.SharedRootController().Pack;
             allowChapterUnlock = !CustomLevelSession.IsActive;
             shownFor = 0f;
@@ -165,6 +177,12 @@ namespace CutTheRopeDX.GameMain
             countState = -1;
             countDelay = 0f;
             RemoveAllChilds();
+
+            useExpandedStarHud = false;
+            if (levelStars > levelStarsClassicHudMax)
+            {
+                useExpandedStarHud = true;
+            }
 
             Folds = TimeTravelFlashStage.Create(definition, Resources.Img.ResultScreenTimeTravel, IsFold);
             Folds.Root.SetName("ttResultFolds");
@@ -202,24 +220,27 @@ namespace CutTheRopeDX.GameMain
             }
             for (int i = 0; i < StarSlots.Length; i++)
             {
-                TimeTravelFlashStage star = TimeTravelFlashStage.Create(definition, Resources.Img.ResultScreenTimeTravel, IsStarPart, withRootTimelines: false);
-                star.Root.SetName("ttResultStar" + i);
-                Vector at = AtRest(new Vector(StarSlots[i].x, StarSlots[i].y));
-                star.Place(FlashXmlScale.AtlasToFlashPointScale, 0f, 0f, at.X, at.Y);
+                if (!useExpandedStarHud || (useExpandedStarHud && i == 1))
+                {
+                    TimeTravelFlashStage star = TimeTravelFlashStage.Create(definition, Resources.Img.ResultScreenTimeTravel, IsStarPart, withRootTimelines: false);
+                    star.Root.SetName("ttResultStar" + i);
+                    Vector at = AtRest(new Vector(StarSlots[i].x, StarSlots[i].y));
+                    star.Place(FlashXmlScale.AtlasToFlashPointScale, 0f, 0f, at.X, at.Y);
 
-                // Posed empty, and held there until it fills.
-                star.Play(StarTimeline);
-                star.Root.updateable = false;
-                stars.Add(star);
-                _ = popContent.AddChild(star.Root);
+                    // Posed empty, and held there until it fills.
+                    star.Play(StarTimeline);
+                    star.Root.updateable = false;
+                    stars.Add(star);
+                    _ = popContent.AddChild(star.Root);
+                }
             }
 
             passText.SetString(Application.GetString(levelResult.StarsCollected switch
             {
-                1 => "LEVEL_CLEARED2",
-                2 => "LEVEL_CLEARED3",
-                3 => "LEVEL_CLEARED4",
-                _ => "LEVEL_CLEARED1",
+                int s when s >= levelStars => "LEVEL_CLEARED4",
+                int s when s >= levelStars * (2f / 3) => "LEVEL_CLEARED3",
+                int s when s >= levelStars / 3 => "LEVEL_CLEARED2",
+                _ => "LEVEL_CLEARED1"
             }));
             CountTitle.SetString(string.Empty);
             dataValue.SetString(string.Empty);
@@ -284,23 +305,51 @@ namespace CutTheRopeDX.GameMain
             }
             shownFor += delta;
             float showLength = Folds?.RootTimeline(ShowTimeline)?.Duration ?? 0f;
-            while (starsFilled < result.StarsCollected && starsFilled < stars.Count
-                && shownFor >= showLength + (starsFilled * StarStep))
+            if (useExpandedStarHud)
             {
-                FillStar(starsFilled);
-                starsFilled++;
+                showLength += 0.6f;
+                if (countState >= 3 && result.StarsCollected == levelStars)
+                {
+                    while (starsFilled < stars.Count
+                    && shownFor >= showLength)
+                    {
+                        FillStar(0);
+                        starsFilled++;
+                    }
+                    while (starBursts < starsFilled && shownFor >= showLength + 0.3f)
+                    {
+                        Vector at = AtRest(new Vector(StarSlots[1].x, StarSlots[1].y));
+                        TimeTravelStarParticles burst = new TimeTravelStarParticles().Init();
+                        burst.x = at.X;
+                        burst.y = at.Y;
+                        _ = popContent.AddChild(burst);
+                        burst.StartSystem(15);
+                        burst.StopSystem();
+                        burst.Update(0f);
+                        starBursts++;
+                    }
+                }
             }
-            while (starBursts < starsFilled && shownFor >= showLength + (starBursts * StarStep) + 0.3f)
+            else
             {
-                Vector at = AtRest(new Vector(StarSlots[starBursts].x, StarSlots[starBursts].y));
-                TimeTravelStarParticles burst = new TimeTravelStarParticles().Init();
-                burst.x = at.X;
-                burst.y = at.Y;
-                _ = popContent.AddChild(burst);
-                burst.StartSystem(15);
-                burst.StopSystem();
-                burst.Update(0f);
-                starBursts++;
+                while (starsFilled < result.StarsCollected && starsFilled < stars.Count
+                    && shownFor >= showLength + (starsFilled * StarStep))
+                {
+                    FillStar(starsFilled);
+                    starsFilled++;
+                }
+                while (starBursts < starsFilled && shownFor >= showLength + (starBursts * StarStep) + 0.3f)
+                {
+                    Vector at = AtRest(new Vector(StarSlots[starBursts].x, StarSlots[starBursts].y));
+                    TimeTravelStarParticles burst = new TimeTravelStarParticles().Init();
+                    burst.x = at.X;
+                    burst.y = at.Y;
+                    _ = popContent.AddChild(burst);
+                    burst.StartSystem(15);
+                    burst.StopSystem();
+                    burst.Update(0f);
+                    starBursts++;
+                }
             }
             if (counting)
             {
@@ -456,12 +505,19 @@ namespace CutTheRopeDX.GameMain
             TimeTravelFlashStage star = stars[index];
             star.Root.updateable = true;
             star.Play(StarTimeline);
-            SoundMgr.PlaySound(index switch
+            if (useExpandedStarHud)
             {
-                0 => Resources.Snd.ResultStar1TimeTravel,
-                1 => Resources.Snd.ResultStar2TimeTravel,
-                _ => Resources.Snd.ResultStar3TimeTravel,
-            });
+                SoundMgr.PlaySound(Resources.Snd.ResultStar3TimeTravel);
+            }
+            else
+            {
+                SoundMgr.PlaySound(index switch
+                {
+                    0 => Resources.Snd.ResultStar1TimeTravel,
+                    1 => Resources.Snd.ResultStar2TimeTravel,
+                    _ => Resources.Snd.ResultStar3TimeTravel,
+                });
+            }
         }
 
         /// <summary>Sets how opaque the count's lines are.</summary>
@@ -504,7 +560,8 @@ namespace CutTheRopeDX.GameMain
 
         /// <summary>
         /// Counts the star bonus into the score, then the time bonus, then shows the final score,
-        /// fading each line in and out as iOS does.
+        /// fading each line in and out as iOS does. For expanded stars, it counts the amount of
+        /// stars before the other actions.
         /// </summary>
         /// <param name="delta">Seconds since the last update.</param>
         private void AdvanceCount(float delta)
@@ -515,9 +572,18 @@ namespace CutTheRopeDX.GameMain
             switch (countState)
             {
                 case -1:
-                    SetCountLine(Application.GetString("STAR_BONUS"), result.StarBonus.ToString(CultureInfo.InvariantCulture));
-                    Score.SetString("0");
-                    countState = 1;
+                    if (useExpandedStarHud)
+                    {
+                        SetCountLine(Application.GetString("STARS_COLLECTED"), string.Empty);
+                        Score.SetString($"0/{levelStars}");
+                        countState = 1;
+                    }
+                    else
+                    {
+                        SetCountLine(Application.GetString("STAR_BONUS"), result.StarBonus.ToString(CultureInfo.InvariantCulture));
+                        Score.SetString("0");
+                        countState = 5;
+                    }
                     countDelay = CountFade;
                     break;
                 case 1:
@@ -525,39 +591,78 @@ namespace CutTheRopeDX.GameMain
                     if (done)
                     {
                         countState = 2;
-                        countDelay = CountRun;
+                        countDelay = CountRun * 0.5f;
                     }
                     break;
                 case 2:
+                    {
+                        float left = countDelay / CountRun;
+                        float starValue = (int)((0.5f - left) * 2f * levelStars);
+                        Score.SetString((starValue < result.StarsCollected ? starValue : result.StarsCollected).ToString(CultureInfo.InvariantCulture) + "/" + levelStars);
+                        if (done)
+                        {
+                            countState = 3;
+                            countDelay = CountRun * 0.5f;
+                        }
+                        break;
+                    }
+                case 3:
+                    {
+                        if (done)
+                        {
+                            countState = 4;
+                            countDelay = CountFade;
+                        }
+                        break;
+                    }
+                case 4:
+                    SetCountAlpha(faded, score: true);
+                    if (done)
+                    {
+                        SetCountLine(Application.GetString("STAR_BONUS"), result.StarBonus.ToString(CultureInfo.InvariantCulture));
+                        Score.SetString("0");
+                        countState = 5;
+                        countDelay = CountFade;
+                    }
+                    break;
+                case 5:
+                    SetCountAlpha(1f - faded, score: true);
+                    if (done)
+                    {
+                        countState = 6;
+                        countDelay = CountRun;
+                    }
+                    break;
+                case 6:
                     {
                         float left = countDelay / CountRun;
                         dataValue.SetString(((int)(result.StarBonus * left)).ToString(CultureInfo.InvariantCulture));
                         Score.SetString(((int)((1f - left) * result.StarBonus)).ToString(CultureInfo.InvariantCulture));
                         if (done)
                         {
-                            countState = 3;
+                            countState = 7;
                             countDelay = CountFade;
                         }
                         break;
                     }
-                case 3:
+                case 7:
                     SetCountAlpha(faded, score: false);
                     if (done)
                     {
                         SetCountLine(Application.GetString("TIME"), FormatTime(result.ElapsedTime));
-                        countState = 4;
+                        countState = 8;
                         countDelay = CountFade;
                     }
                     break;
-                case 4:
+                case 8:
                     SetCountAlpha(1f - faded, score: false);
                     if (done)
                     {
-                        countState = 5;
+                        countState = 9;
                         countDelay = CountRun;
                     }
                     break;
-                case 5:
+                case 9:
                     {
                         float left = countDelay / CountRun;
                         dataValue.SetString(FormatTime(result.ElapsedTime * left));
@@ -565,25 +670,25 @@ namespace CutTheRopeDX.GameMain
                         if (done)
                         {
                             Score.SetString(result.FinalScore.ToString(CultureInfo.InvariantCulture));
-                            countState = 6;
+                            countState = 10;
                             countDelay = CountFade;
                         }
                         break;
                     }
-                case 6:
+                case 10:
                     SetCountAlpha(faded, score: false);
                     if (done)
                     {
                         SetCountLine(Application.GetString("FINAL_SCORE"), string.Empty);
-                        countState = 7;
+                        countState = 11;
                         countDelay = CountFade;
                     }
                     break;
-                case 7:
+                case 11:
                     SetCountAlpha(1f - faded, score: false);
                     if (done)
                     {
-                        countState = 10;
+                        countState = 12;
                         if (improved)
                         {
                             improvedBanner.Root.visible = true;
@@ -603,7 +708,7 @@ namespace CutTheRopeDX.GameMain
             int next = completedPack + 1;
             if (!allowChapterUnlock || next >= Preferences.GetPacksCount()
                 || Preferences.GetUnlockedForPackLevel(next, 0) != UNLOCKEDSTATE.LOCKED
-                || Preferences.GetTotalStarsInBox(PackConfig.GetSaveSlot(next)) < PackConfig.GetUnlockStars(next))
+                || Preferences.GetTotalEarnedStarsInBox(PackConfig.GetSaveSlot(next)) < PackConfig.GetUnlockStars(next))
             {
                 return;
             }

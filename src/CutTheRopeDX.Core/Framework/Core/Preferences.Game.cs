@@ -163,26 +163,26 @@ namespace CutTheRopeDX.Framework.Core
         }
 
         /// <summary>
-        /// Gets the number of stars earned for a specific level in a save slot.
+        /// Gets the number of earned stars for a specific level in a save slot.
         /// </summary>
         /// <param name="box">The save slot index.</param>
         /// <param name="p">The pack index.</param>
         /// <param name="l">The level index within the pack.</param>
-        /// <returns>The number of stars earned (0–3).</returns>
-        public static int GetStarsForPackLevel(int box, int p, int l)
+        /// <returns>The number of stars earned.</returns>
+        public static int GetEarnedStarsForPackLevel(int box, int p, int l)
         {
             return GetBoxIntForKey(box, GetPackLevelKey("STARS_", p, l));
         }
 
         /// <summary>
-        /// Gets the number of stars earned for a specific level, using the pack's default save slot.
+        /// Gets the number of earned stars for a specific level, using the pack's default save slot.
         /// </summary>
         /// <param name="p">The pack index.</param>
         /// <param name="l">The level index within the pack.</param>
-        /// <returns>The number of stars earned (0–3).</returns>
-        public static int GetStarsForPackLevel(int p, int l)
+        /// <returns>The number of stars earned.</returns>
+        public static int GetEarnedStarsForPackLevel(int p, int l)
         {
-            return GetStarsForPackLevel(PackConfig.GetSaveSlot(p), p, l);
+            return GetEarnedStarsForPackLevel(PackConfig.GetSaveSlot(p), p, l);
         }
 
         /// <summary>
@@ -256,28 +256,26 @@ namespace CutTheRopeDX.Framework.Core
         /// Gets the total stars earned in the current pack's save slot.
         /// </summary>
         /// <returns>The total star count.</returns>
-        public static int GetTotalStars()
+        public static int GetTotalEarnedStars()
         {
             if (Application.SharedRootController() is RootController rootController)
             {
                 int pack = rootController.Pack;
-                return GetTotalStarsInBox(PackConfig.GetSaveSlot(pack));
+                return GetTotalEarnedStarsInBox(PackConfig.GetSaveSlot(pack));
             }
 
-            return GetTotalStarsInBox(0);
+            return GetTotalEarnedStarsInBox(0);
         }
 
         /// <summary>
-        /// Gets the total stars earned across all packs in the specified save slot.
+        /// Gets the total allowed stars across all packs in the specified save slot.
         /// </summary>
         /// <param name="box">The save slot index.</param>
         /// <returns>The total star count.</returns>
-        public static int GetTotalStarsInBox(int box)
+        public static int GetTotalEarnedStarsInBox(int box)
         {
-            int totalStars = 0;
-            int i = 0;
-            int packsCount = GetPacksCount();
-            while (i < packsCount)
+            int total = 0;
+            for (int i = 0; i < GetPacksCount(); i++)
             {
                 if (PackConfig.GetSaveSlot(i) != box)
                 {
@@ -289,10 +287,24 @@ namespace CutTheRopeDX.Framework.Core
                 int levelsInPackCount = GetLevelsInPackCount(i);
                 while (j < levelsInPackCount)
                 {
-                    totalStars += GetStarsForPackLevel(box, i, j);
+                    total += GetEarnedStarsForPackLevel(box, i, j);
                     j++;
                 }
-                i++;
+            }
+            return total;
+        }
+
+        /// <summary>
+        /// Gets the total allowed stars in a single pack.
+        /// </summary>
+        /// <returns></returns>
+        public static int GetTotalStarsInSinglePack(int pack)
+        {
+            int totalStars = 0;
+            int levelsInPackCount = GetLevelsInPackCount(pack);
+            for (int i = 0; i < levelsInPackCount; i++)
+            {
+                totalStars += PackConfig.GetLevelStars(pack, i);
             }
             return totalStars;
         }
@@ -398,31 +410,29 @@ namespace CutTheRopeDX.Framework.Core
         }
 
         /// <summary>
-        /// Returns whether every level in the pack has 3 stars in the specified save slot.
+        /// Returns whether every level in the pack has the required stars in the specified save slot.
         /// </summary>
         /// <param name="box">The save slot index.</param>
         /// <param name="p">The pack index.</param>
-        /// <returns><see langword="true"/> if all levels have 3 stars; otherwise, <see langword="false"/>.</returns>
+        /// <returns><see langword="true"/> if all levels have the required stars; otherwise, <see langword="false"/>.</returns>
         public static bool IsPackPerfect(int box, int p)
         {
-            int i = 0;
             int levelsInPackCount = GetLevelsInPackCount(p);
-            while (i < levelsInPackCount)
+            for (int i = 0; i < levelsInPackCount; i++)
             {
-                if (GetStarsForPackLevel(box, p, i) < 3)
+                if (GetEarnedStarsForPackLevel(box, p, i) < PackConfig.GetLevelStars(p, i))
                 {
                     return false;
                 }
-                i++;
             }
             return true;
         }
 
         /// <summary>
-        /// Returns whether every level in the pack has 3 stars, using the pack's default save slot.
+        /// Returns whether every level in the pack has all stars, using the pack's default save slot.
         /// </summary>
         /// <param name="p">The pack index.</param>
-        /// <returns><see langword="true"/> if all levels have 3 stars; otherwise, <see langword="false"/>.</returns>
+        /// <returns><see langword="true"/> if all levels have all stars; otherwise, <see langword="false"/>.</returns>
         public static bool IsPackPerfect(int p)
         {
             return IsPackPerfect(PackConfig.GetSaveSlot(p), p);
@@ -495,26 +505,26 @@ namespace CutTheRopeDX.Framework.Core
         }
 
         /// <summary>
-        /// Sets the star count for a specific level in a save slot.
+        /// Sets the earned star count for a specific level in a save slot.
         /// </summary>
         /// <param name="box">The save slot index.</param>
         /// <param name="s">The number of stars to set.</param>
         /// <param name="p">The pack index.</param>
         /// <param name="l">The level index within the pack.</param>
-        public static void SetStarsForPackLevel(int box, int s, int p, int l)
+        public static void SetEarnedStarsForPackLevel(int box, int s, int p, int l)
         {
             SetBoxIntForKey(box, s, GetPackLevelKey("STARS_", p, l), true);
         }
 
         /// <summary>
-        /// Sets the star count for a specific level, using the pack's default save slot.
+        /// Sets the earned star count for a specific level, using the pack's default save slot.
         /// </summary>
         /// <param name="s">The number of stars to set.</param>
         /// <param name="p">The pack index.</param>
         /// <param name="l">The level index within the pack.</param>
-        public static void SetStarsForPackLevel(int s, int p, int l)
+        public static void SetEarnedStarsForPackLevel(int s, int p, int l)
         {
-            SetStarsForPackLevel(PackConfig.GetSaveSlot(p), s, p, l);
+            SetEarnedStarsForPackLevel(PackConfig.GetSaveSlot(p), s, p, l);
         }
 
         /// <summary>
@@ -523,14 +533,14 @@ namespace CutTheRopeDX.Framework.Core
         /// <param name="box">The save slot index.</param>
         /// <param name="p">The pack index.</param>
         /// <returns>The total star count for the pack.</returns>
-        public static int GetTotalStarsInPack(int box, int p)
+        public static int GetTotalEarnedStarsInPack(int box, int p)
         {
             int starsInPack = 0;
             int i = 0;
             int levelsInPackCount = GetLevelsInPackCount(p);
             while (i < levelsInPackCount)
             {
-                starsInPack += GetStarsForPackLevel(box, p, i);
+                starsInPack += GetEarnedStarsForPackLevel(box, p, i);
                 i++;
             }
             return starsInPack;
@@ -541,9 +551,9 @@ namespace CutTheRopeDX.Framework.Core
         /// </summary>
         /// <param name="p">The pack index.</param>
         /// <returns>The total star count for the pack.</returns>
-        public static int GetTotalStarsInPack(int p)
+        public static int GetTotalEarnedStarsInPack(int p)
         {
-            return GetTotalStarsInPack(PackConfig.GetSaveSlot(p), p);
+            return GetTotalEarnedStarsInPack(PackConfig.GetSaveSlot(p), p);
         }
 
         /// <summary>
