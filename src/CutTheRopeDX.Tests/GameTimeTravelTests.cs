@@ -527,7 +527,7 @@ namespace CutTheRopeDX.Tests
             {
                 using TimeTravelResultScreen screen = new(null);
                 LevelResult result = LevelResultCalculator.Calculate(20f, 2);
-                screen.Show(result, false, 3);
+                screen.Show(result, false, 3, 5);
                 screen.Update(screen.Folds.RootTimeline(0).Duration);
                 screen.Update(0.29f);
                 Assert.Empty(All<MultiParticles>(screen));
@@ -551,7 +551,7 @@ namespace CutTheRopeDX.Tests
                 Step(screen, 0.4f);
                 Assert.Equal(2, All<MultiParticles>(screen).Count);
                 Assert.False(screen.Stars[2].Root.updateable);
-                screen.Show(result, false, 3);
+                screen.Show(result, false, 3, 5);
                 Assert.Empty(All<MultiParticles>(screen));
                 Step(screen, 7f);
                 Assert.Empty(All<MultiParticles>(screen));
@@ -564,7 +564,7 @@ namespace CutTheRopeDX.Tests
             WithTimeTravel(1920, 1080, _ =>
             {
                 using TimeTravelResultScreen screen = new(null);
-                screen.Show(LevelResultCalculator.Calculate(20f, 3), false, 3);
+                screen.Show(LevelResultCalculator.Calculate(20f, 3), false, 3, 5);
                 Step(screen, 2f);
                 foreach (Text text in All<Text>(screen.Overlay))
                 {
@@ -582,7 +582,7 @@ namespace CutTheRopeDX.Tests
             WithTimeTravel(width, height, _ =>
             {
                 using TimeTravelResultScreen screen = new(null);
-                screen.Show(LevelResultCalculator.Calculate(20f, 3), true, 3);
+                screen.Show(LevelResultCalculator.Calculate(20f, 3), true, 3, 5);
                 Step(screen, 6f);
                 Text text = Assert.Single(All<Text>(screen), t => t.Name == "ttResultImprovedText");
                 Assert.Equal(Application.GetString("IMPROVED_RESULT"), text.GetString());
@@ -635,7 +635,7 @@ namespace CutTheRopeDX.Tests
                     BoxOpenClose box = (BoxOpenClose)controller.GetView(0).GetChild(GameView.VIEW_ELEMENT_RESULTS);
                     TimeTravelResultScreen screen = box.TimeTravelResult;
                     LevelResult result = LevelResultCalculator.Calculate(20f, 2);
-                    screen.Show(result, false, 3);
+                    screen.Show(result, false, 3, 5);
                     Step(screen, 1f);
                     BaseElement capsule = screen.GetChildWithName("ttResultNewChapter");
                     Assert.NotNull(capsule);
@@ -655,7 +655,7 @@ namespace CutTheRopeDX.Tests
                         Assert.True(text.width * text.scaleX <= text.parent.width - 16);
                         Assert.True(text.height * text.scaleY <= text.parent.height - 31);
                         Assert.Equal(1, capsule.CurrentTimelineIndex);
-                        screen.Show(result, false, 3);
+                        screen.Show(result, false, 3, 5);
                         Step(screen, 8f);
                         Assert.False(screen.GetChildWithName("ttResultNewChapter").visible);
                     }
